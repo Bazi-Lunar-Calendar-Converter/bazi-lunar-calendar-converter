@@ -1,4 +1,5 @@
 import { SolarTime } from 'tyme4ts';
+import { advise } from './advice.js';
 import { analyse } from './analysis.js';
 import { STEMS, BRANCHES, ELEMENTS } from './terms.js';
 import { instantsFor, offsetAt, solarOffset, standardOffset } from './time.js';
@@ -71,13 +72,15 @@ function buildChart({ names, instant }) {
     elements[p.stem.element] += 1;
     elements[p.branch.element] += 1;
   }
+  // Strength depends on the hour, so there is no analysis or advice without it.
+  const analysis = hour ? analyse(pillars, instant) : null;
   return {
     pillars,
     dayMaster: day.stem,
     zodiacBySolarYear: year.branch.animal,
     elements,
-    // Strength depends on the hour, so there is no analysis without it.
-    analysis: hour ? analyse(pillars, instant) : null,
+    analysis,
+    advice: analysis && advise(analysis, day.stem.element),
   };
 }
 

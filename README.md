@@ -1,6 +1,6 @@
 # Bazi & Lunar Calendar Converter
 
-Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It also gives the strength of the Day Master (旺衰) and the favourable elements (喜用神).
+Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It also gives the strength of the Day Master (旺衰) and the favourable elements (喜用神), with suggestions for career, everyday life, relationships and feng shui.
 
 ## Use
 
@@ -49,9 +49,17 @@ Daylight saving is estimated from the zone's January and July offsets, so it can
 
 `src/vendor/mingyu-bazi.js` is generated. To rebuild it, check out Mingyu at the commit named in `scripts/build-mingyu.js` and run `node scripts/build-mingyu.js <path to the checkout>`.
 
+## Suggestions
+
+`charts[].advice` follows the favourable elements. Any product that shows it should also show `DISCLAIMER` from `src/advice.js`.
+
+Most phrases are translated from the open-source project [mingpan](https://github.com/ChesterRa/mingpan). `easySteps` is worded by this repository, and the source notes in `src/advice.js` say which steps build on a mingpan phrase and which on general Five Elements associations. Plants belong to Wood, so they are left out when Wood is unfavourable. There is no health, exercise or diet advice, by decision of the owner.
+
 ## Web page
 
 `npm run build` writes the complete web page to `dist/`. Upload that folder to any static web host. It needs no server program, and birth details stay in the visitor's browser. To try it locally, serve `dist/` with any static web server.
+
+Once Feng Shui Haven has a public address, set `FENG_SHUI_HAVEN_URL` in `web/index.html` to turn its name into a link.
 
 ## Test
 
@@ -61,4 +69,4 @@ npm test
 
 ## Credits
 
-Calendar calculations come from [tyme4ts](https://github.com/6tail/tyme4ts) by 6tail, MIT licence. Strength and favourable elements come from [Mingyu](https://github.com/Brhiza/mingyu) by Brhiza, MIT licence. `skills/bazi-skill` is by XueMian (ICT.RUN), Apache License 2.0; see [skills/README.md](skills/README.md).
+Calendar calculations come from [tyme4ts](https://github.com/6tail/tyme4ts) by 6tail, MIT licence. Strength and favourable elements come from [Mingyu](https://github.com/Brhiza/mingyu) by Brhiza, MIT licence. Suggestions are adapted from [mingpan](https://github.com/ChesterRa/mingpan), Apache License 2.0. `skills/bazi-skill` is by XueMian (ICT.RUN), Apache License 2.0; see [skills/README.md](skills/README.md).
