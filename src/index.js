@@ -1,4 +1,5 @@
 import { SolarTime } from 'tyme4ts';
+import { analyse } from './analysis.js';
 import { STEMS, BRANCHES, ELEMENTS } from './terms.js';
 import { instantsFor, offsetAt, solarOffset, standardOffset } from './time.js';
 
@@ -61,7 +62,7 @@ function pillarsAt(instant, localMs, dayBoundary) {
   return [absolute.getYear(), absolute.getMonth(), day, chart.getHour()].map((p) => p.getName());
 }
 
-function buildChart(names) {
+function buildChart({ names, instant }) {
   const [year, month, day, hour] = names.map(describePillar);
   const pillars = { year, month, day, hour: hour ?? null };
   const elements = Object.fromEntries(ELEMENTS.map((e) => [e, 0]));
@@ -75,6 +76,8 @@ function buildChart(names) {
     dayMaster: day.stem,
     zodiacBySolarYear: year.branch.animal,
     elements,
+    // Strength depends on the hour, so there is no analysis without it.
+    analysis: hour ? analyse(pillars, instant) : null,
   };
 }
 
@@ -134,7 +137,8 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
       daylightSaving.add((offsetAt(timeZone, instant) - standard) / MINUTE);
       timesUsed.add(new Date(instant + offset).toISOString().slice(0, 16));
       if (time == null) names.pop();
-      found.set(names.join(' '), names);
+      // The first moment that gives a chart stands for it.
+      if (!found.has(names.join(' '))) found.set(names.join(' '), { names, instant });
     }
   }
   if (found.size === 0) throw new RangeError(`${date} ${time} was skipped by a clock change in ${timeZone}`);

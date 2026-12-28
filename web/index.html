@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Bazi &amp; Lunar Calendar Converter</title>
-<meta name="claude:search" content="A form that converts a Gregorian birth date, time and birthplace into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi) and Five Elements. The person fills in the form and reads the pillars as large coloured Chinese characters beside a red panel. Also known as a BaZi calculator or Chinese birth chart calculator.">
+<meta name="claude:search" content="A form that converts a Gregorian birth date, time and birthplace into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi), Five Elements, Day Master strength and favourable elements. The person fills in the form and reads the pillars as large coloured Chinese characters beside a red panel. Also known as a BaZi calculator or Chinese birth chart calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Serif+SC:wght@700&display=swap">
 <script type="importmap">{"imports":{"tyme4ts":"./vendor/tyme4ts.js"}}</script>
@@ -40,6 +40,7 @@ summary{padding:10px 0;font-weight:600;cursor:pointer}
 .bar{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:12px;align-items:center;margin:6px 0}
 .bar i{display:block;height:18px;border-radius:2px}
 article+article{border-top:1px solid var(--line);margin-top:32px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles .cell{flex:0 1 150px;margin:0}.tiles strong{display:block;font-size:22px;line-height:1.3}
 @media(max-width:760px){body{display:block}aside{padding:28px 16px}main{padding:28px 16px}.pillars{gap:5px}.cell,.none{padding:8px 6px;font-size:13px}}
 </style></head><body>
 <aside>
@@ -141,6 +142,21 @@ function pillarHtml(name, pillar) {
     <div class="cell ${branch.element}"><b lang="zh">${branch.chinese}</b>${branch.pinyin}<br>${branch.animal}, ${branch.element}</div></div>`;
 }
 
+const tiles = (list) => `<div class="tiles">${list.map(([element, label]) => `<div class="cell ${element}"><strong>${element}</strong>${label}</div>`).join('')}</div>`;
+
+function analysisHtml(a) {
+  if (!a) return '<h3>Strength and favourable elements</h3><p>These need all Four Pillars, so please add a time of birth.</p>';
+  const { strength, specialPattern, favourable, unfavourable, reason } = a;
+  return `<h3>Day Master strength: ${strength.english} (<span lang="zh">${strength.chinese}</span>)</h3>
+    ${specialPattern ? `<p>This chart follows a special structure: ${specialPattern.english} (<span lang="zh">${specialPattern.chinese}</span>).</p>` : ''}
+    <h3>Favourable elements</h3>
+    ${tiles(favourable.map((e, i) => [e, i ? 'Also favourable' : 'Most favourable']))}
+    ${reason.english ? `<p class="soft">Main reason: ${reason.english} (<span lang="zh">${reason.chinese}</span>).</p>` : ''}
+    <h3>Unfavourable elements</h3>
+    ${tiles(unfavourable.map((e, i) => [e, i ? 'Also unfavourable' : 'Most unfavourable']))}
+    <p class="soft">Strength and favourable elements are calculated with the open-source project Mingyu. Schools of BaZi differ, so a practitioner may judge a chart differently.</p>`;
+}
+
 function chartHtml(chart, title) {
   const { year, month, day, hour } = chart.pillars;
   const total = Object.values(chart.elements).reduce((a, b) => a + b);
@@ -154,6 +170,7 @@ function chartHtml(chart, title) {
     <div class="note"><b>How to read the Five Elements</b>
     <p>Lots of people misunderstand the Five Elements. They think that a higher number means more of that element in your destiny, and that a zero means you need to add the missing element. This is completely wrong.</p>
     <p>Traditional Chinese BaZi analysis is highly complex. The Five Elements are only the second step. A complete BaZi reading has five steps.</p></div>
+    ${analysisHtml(chart.analysis)}
   </article>`;
 }
 

@@ -1,6 +1,6 @@
 # Bazi & Lunar Calendar Converter
 
-Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It does not yet judge the strength of the Day Master or choose favourable elements.
+Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It also gives the strength of the Day Master (旺衰) and the favourable elements (喜用神).
 
 ## Use
 
@@ -43,6 +43,12 @@ The moments of all 2,412 solar terms that start a BaZi month from 1900 to 2100 w
 
 Daylight saving is estimated from the zone's January and July offsets, so it can be wrong for a year in which a country changed its standard time.
 
+## Strength and favourable elements
+
+`charts[].analysis` is present when the hour is known. The judgement comes from the open-source project [Mingyu](https://github.com/Brhiza/mingyu), which covers strength, special structures (从格, 专旺, 化气), season (调候), support and restraint (扶抑) and remedies (病药). This repository adds no rules of its own: `src/analysis.js` only translates the answer.
+
+`src/vendor/mingyu-bazi.js` is generated. To rebuild it, check out Mingyu at the commit named in `scripts/build-mingyu.js` and run `node scripts/build-mingyu.js <path to the checkout>`.
+
 ## Web page
 
 `npm run build` writes the complete web page to `dist/`. Upload that folder to any static web host. It needs no server program, and birth details stay in the visitor's browser. To try it locally, serve `dist/` with any static web server.
@@ -55,4 +61,4 @@ npm test
 
 ## Credits
 
-Calendar calculations come from [tyme4ts](https://github.com/6tail/tyme4ts) by 6tail, MIT licence. `skills/bazi-skill` is by XueMian (ICT.RUN), Apache License 2.0; see [skills/README.md](skills/README.md).
+Calendar calculations come from [tyme4ts](https://github.com/6tail/tyme4ts) by 6tail, MIT licence. Strength and favourable elements come from [Mingyu](https://github.com/Brhiza/mingyu) by Brhiza, MIT licence. `skills/bazi-skill` is by XueMian (ICT.RUN), Apache License 2.0; see [skills/README.md](skills/README.md).

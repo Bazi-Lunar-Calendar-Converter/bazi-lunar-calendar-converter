@@ -5,9 +5,20 @@
   "description": "Convert a Gregorian birth date and time to the Chinese lunar date, zodiac animal, Four Pillars (BaZi) and Five Elements.",
   "type": "module",
   "exports": "./src/index.js",
-  "bin": { "bazi": "bin/bazi.js" },
-  "scripts": { "test": "node --test test/*.test.js",
-    "build": "node scripts/build-web.js" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "tyme4ts": "^1.5.7" }
+  "bin": {
+    "bazi": "bin/bazi.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build-web.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "tyme4ts": "^1.5.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }
