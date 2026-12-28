@@ -13,7 +13,9 @@ const only = (birth) => {
 test('converts a birth in China', () => {
   const r = convert({ date: '2000-01-01', time: '12:00', timeZone: CHINA });
   assert.equal(pillars(r.charts[0]), '己卯 丙子 戊午 戊午');
-  assert.deepEqual(r.lunarDate, { year: 1999, month: 11, day: 25, isLeapMonth: false, chinese: '农历己卯年十一月廿五' });
+  const { yearPillar, ...lunarDate } = r.lunarDate;
+  assert.deepEqual(lunarDate, { year: 1999, month: 11, day: 25, isLeapMonth: false, chinese: '农历己卯年十一月廿五' });
+  assert.equal(yearPillar.pinyin, 'Ji Mao');
   assert.equal(r.zodiac, 'Rabbit');
   assert.equal(r.charts[0].dayMaster.element, 'Earth');
   assert.deepEqual(r.charts[0].elements, { Wood: 1, Fire: 3, Earth: 3, Metal: 0, Water: 1 });
@@ -40,6 +42,32 @@ test('deducts daylight saving time', () => {
   // 13:20 summer time in Berlin is 12:20 standard time, the Wu hour.
   const r = convert({ date: '1990-07-15', time: '13:20', timeZone: 'Europe/Berlin' });
   assert.equal(r.charts[0].pillars.hour.branch.pinyin, 'Wu');
+});
+
+test('reports the daylight saving deducted in each country', () => {
+  const cases = [
+    ['1990-07-15', 'Europe/Berlin', 60, '1990-07-15T09:30'],
+    ['1990-01-15', 'Europe/Berlin', 0, '1990-01-15T10:30'],
+    ['1990-07-15', 'America/New_York', 60, '1990-07-15T09:30'],
+    ['1990-07-15', 'America/Phoenix', 0, '1990-07-15T10:30'],
+    ['1990-01-15', 'Australia/Sydney', 60, '1990-01-15T09:30'],
+    ['1990-07-15', 'Australia/Sydney', 0, '1990-07-15T10:30'],
+    ['1990-07-15', 'Europe/Dublin', 60, '1990-07-15T09:30'],
+    ['1975-07-15', 'Europe/Berlin', 0, '1975-07-15T10:30'],
+    ['1990-07-15', 'Asia/Shanghai', 60, '1990-07-15T09:30'],
+    ['2000-07-15', 'Asia/Shanghai', 0, '2000-07-15T10:30'],
+  ];
+  for (const [date, timeZone, minutes, used] of cases) {
+    const r = convert({ date, time: '10:30', timeZone });
+    assert.deepEqual([r.daylightSavingMinutes, r.timesUsed], [[minutes], [used]], `${date} ${timeZone}`);
+  }
+});
+
+test('uses the previous day when daylight saving crosses midnight', () => {
+  const r = convert({ date: '1990-07-15', time: '00:30', timeZone: 'Europe/Berlin', dayBoundary: 'midnight' });
+  assert.deepEqual(r.timesUsed, ['1990-07-14T23:30']);
+  const previous = convert({ date: '1990-07-14', time: '12:00', timeZone: 'Europe/Berlin' });
+  assert.deepEqual(r.lunarDate, previous.lunarDate);
 });
 
 test('applies true solar time when longitude is given', () => {
@@ -73,4 +101,9 @@ test('rejects invalid input', () => {
   assert.throws(() => convert({ date: '2001-02-20', time: '24:00', timeZone: CHINA }), /HH:MM/);
   assert.throws(() => convert({ date: '2001-02-20', time: '12:00' }), /timeZone is required/);
   assert.throws(() => convert({ date: '2024-03-31', time: '02:30', timeZone: 'Europe/Berlin' }), /skipped/);
+});
+
+test('flags an exact time close to a change of double-hour', () => {
+  const at = (time) => convert({ date: '2000-01-01', time, timeZone: CHINA }).nearHourChange;
+  assert.deepEqual(['10:46', '11:10', '10:30', '23:55'].map(at), [true, true, false, false]);
 });

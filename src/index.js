@@ -1,6 +1,8 @@
 import { SolarTime } from 'tyme4ts';
+import { advise } from './advice.js';
+import { analyse } from './analysis.js';
 import { STEMS, BRANCHES, ELEMENTS } from './terms.js';
-import { instantsFor, solarOffset, standardOffset } from './time.js';
+import { instantsFor, offsetAt, solarOffset, standardOffset } from './time.js';
 
 const MINUTE = 60_000;
 const CHINA_OFFSET = 8 * 60 * MINUTE;
@@ -61,7 +63,7 @@ function pillarsAt(instant, localMs, dayBoundary) {
   return [absolute.getYear(), absolute.getMonth(), day, chart.getHour()].map((p) => p.getName());
 }
 
-function buildChart(names) {
+function buildChart({ names, instant }) {
   const [year, month, day, hour] = names.map(describePillar);
   const pillars = { year, month, day, hour: hour ?? null };
   const elements = Object.fromEntries(ELEMENTS.map((e) => [e, 0]));
@@ -70,13 +72,30 @@ function buildChart(names) {
     elements[p.stem.element] += 1;
     elements[p.branch.element] += 1;
   }
-  return { pillars, dayMaster: day.stem, zodiacBySolarYear: year.branch.animal, elements };
+  // Strength depends on the hour, so there is no analysis or advice without it.
+  const analysis = hour ? analyse(pillars, instant) : null;
+  return {
+    pillars,
+    dayMaster: day.stem,
+    zodiacBySolarYear: year.branch.animal,
+    elements,
+    analysis,
+    advice: analysis && advise(analysis, day.stem.element),
+  };
+}
+
+/** Minutes from a time to the nearest change of double-hour, which falls on every odd hour. */
+function minutesToHourChange(local) {
+  const minutes = Number(local.slice(11, 13)) * 60 + Number(local.slice(14, 16));
+  const past = (minutes + 60) % 120;
+  return Math.min(past, 120 - past);
 }
 
 function lunarDateOf(midnight) {
   const lunarDay = solarTime(midnight).getSolarDay().getLunarDay();
   const lunarMonth = lunarDay.getLunarMonth();
   const lunarYear = lunarMonth.getLunarYear();
+  const yearPillar = describePillar(lunarYear.getSixtyCycle().getName());
   return {
     lunarDate: {
       year: lunarYear.getYear(),
@@ -84,8 +103,9 @@ function lunarDateOf(midnight) {
       day: lunarDay.getDay(),
       isLeapMonth: lunarMonth.isLeap(),
       chinese: lunarDay.toString(),
+      yearPillar,
     },
-    zodiac: BRANCHES[lunarYear.getSixtyCycle().getName()[1]].animal,
+    zodiac: yearPillar.branch.animal,
   };
 }
 
@@ -109,16 +129,35 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
 
   const standard = standardOffset(timeZone, year);
   const found = new Map();
+  const daylightSaving = new Set();
+  const timesUsed = new Set();
+  const standardDates = new Set();
   for (const minute of minutesOf(time)) {
     for (const instant of instantsFor(timeZone, midnight + minute * MINUTE)) {
       const offset = longitude === undefined ? standard : solarOffset(longitude, instant);
       const names = pillarsAt(instant, instant + offset, dayBoundary);
+      standardDates.add(Date.parse(new Date(instant + standard).toISOString().slice(0, 10)));
+      daylightSaving.add((offsetAt(timeZone, instant) - standard) / MINUTE);
+      timesUsed.add(new Date(instant + offset).toISOString().slice(0, 16));
       if (time == null) names.pop();
-      found.set(names.join(' '), names);
+      // The first moment that gives a chart stands for it.
+      if (!found.has(names.join(' '))) found.set(names.join(' '), { names, instant });
     }
   }
   if (found.size === 0) throw new RangeError(`${date} ${time} was skipped by a clock change in ${timeZone}`);
 
   const charts = [...found.values()].map(buildChart);
-  return { ...lunarDateOf(midnight), certain: charts.length === 1, charts };
+  const exactTimes = /^\d\d:\d\d$/.test(time ?? '') ? [...timesUsed] : [];
+  return {
+    // Just after midnight in summer, standard time is still on the previous day.
+    ...lunarDateOf(standardDates.size === 1 ? [...standardDates][0] : midnight),
+    // Minutes of daylight saving in force. Two values mean the clocks changed within the input.
+    daylightSavingMinutes: [...daylightSaving],
+    // Standard or true solar time behind the day and hour pillars, for an exact birth time.
+    timesUsed: exactTimes,
+    // An exact time this close to a change of double-hour deserves a second look at the birth record.
+    nearHourChange: exactTimes.some((t) => minutesToHourChange(t) <= 15),
+    certain: charts.length === 1,
+    charts,
+  };
 }
