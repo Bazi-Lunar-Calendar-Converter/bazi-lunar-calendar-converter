@@ -37,9 +37,9 @@ summary{padding:10px 0;font-weight:600;cursor:pointer}
 .cell b{display:block;font:700 clamp(40px,7vw,68px)/1.15 "Noto Serif SC","Songti SC","SimSun",serif}
 .none{border:1px dashed var(--line);border-radius:4px;padding:12px 10px;color:var(--soft);font-size:14px}
 .Wood{background:#2b7549}.Fire{background:#c4301d}.Earth{background:#8c6011}.Metal{background:#646c78}.Water{background:#1f4e8c}
-.bar{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:12px;align-items:center;margin:6px 0}
+.bar{display:grid;grid-template-columns:68px minmax(0,1fr) 20px;gap:12px;align-items:center;margin:6px 0}
 .bar i{display:block;height:18px;border-radius:2px}
-a{color:inherit}section.note{margin-top:32px}section.note h3{margin-top:0}
+a{color:inherit}.language{display:flex;align-items:center;gap:10px;margin:0 0 24px}.language label{margin:0}.language select{width:auto;height:44px}section.note{margin-top:32px}section.note h3{margin-top:0}
 article+article{border-top:1px solid var(--line);margin-top:32px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles .cell{flex:0 1 150px;margin:0}.tiles strong{display:block;font-size:22px;line-height:1.3}
 .advice{border:1px solid var(--line);border-radius:4px;padding:4px 16px;margin:0 0 8px}.advice dl+p{margin-top:10px}.advice ul{margin:6px 0 0;padding-left:20px}.advice[open]{padding-bottom:16px}.advice summary i{display:inline-block;width:14px;height:14px;border-radius:2px;margin:0 8px 0 4px;vertical-align:-1px}
@@ -48,83 +48,129 @@ h4{font-size:16px;margin:16px 0 4px}dl{margin:0}dl div{display:grid;grid-templat
 @media(max-width:760px){body{display:block}aside{padding:28px 16px}main{padding:28px 16px}.pillars{gap:5px}.cell,.none{padding:8px 6px;font-size:13px}}
 </style></head><body>
 <aside>
+<div class="language"><label for="language" data-i18n="language">Language</label><select id="language"></select></div>
 <h1>Bazi &amp; Lunar Calendar Converter</h1>
 <form id="form" novalidate>
-<div class="field"><label for="birth-date">Date of birth</label><input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" value="1990-05-15" required></div>
-<fieldset><legend>Time of birth</legend>
-<label class="pick"><input type="radio" name="mode" id="mode-exact" value="exact" checked>Exact time</label>
-<label class="pick"><input type="radio" name="mode" id="mode-period" value="period">Two-hour period</label>
-<label class="pick"><input type="radio" name="mode" id="mode-unknown" value="unknown">I don’t know</label>
-<div id="exact"><input id="birth-time" type="time" value="10:30" aria-label="Exact time of birth"></div>
-<div id="period" hidden><select id="birth-period" aria-label="Two-hour period of birth"></select></div>
-<small>Your time of birth determines the Hour Pillar, one of the Four Pillars. A complete, professional BaZi reading needs all four. Enter the local clock time at your place of birth. This converter already accounts for time zones, for daylight saving (summer) and standard (winter) time in different countries, and for true solar time.</small>
+<div class="field"><label for="birth-date" data-i18n="dateLabel">Date of birth</label><input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" value="1990-05-15" required></div>
+<fieldset><legend data-i18n="timeLegend">Time of birth</legend>
+<label class="pick"><input type="radio" name="mode" id="mode-exact" value="exact" checked><span data-i18n="exactTime">Exact time</span></label>
+<label class="pick"><input type="radio" name="mode" id="mode-period" value="period"><span data-i18n="twoHours">Two-hour period</span></label>
+<label class="pick"><input type="radio" name="mode" id="mode-unknown" value="unknown"><span data-i18n="dontKnow">I don’t know</span></label>
+<div id="exact"><input id="birth-time" type="time" value="10:30" aria-label="Exact time of birth" data-i18n-label="exactTimeLabel"></div>
+<div id="period" hidden><select id="birth-period" aria-label="Two-hour period of birth" data-i18n-label="twoHoursLabel"></select></div>
+<small data-i18n="timeHelp">Your time of birth determines the Hour Pillar, one of the Four Pillars. A complete, professional BaZi reading needs all four. Enter the local clock time at your place of birth. This converter already accounts for time zones, for daylight saving (summer) and standard (winter) time in different countries, and for true solar time.</small>
 </fieldset>
-<div class="field"><label for="birth-place">Place of birth</label><input id="birth-place" list="places" value="Berlin, Germany" autocomplete="off"><datalist id="places"></datalist><small>Type to search. If your city is missing, choose the nearest listed city in the same time zone, then enter your longitude under Calculation options.</small></div>
-<details><summary>Calculation options</summary>
-<label class="pick"><input type="checkbox" id="solar" checked>Use true solar time</label>
-<small>Sets the day and hour by the sun at the birthplace, as traditional BaZi does. Untick it to use standard time.</small>
-<div class="field" style="margin-top:14px"><label for="longitude">Exact longitude (optional)</label><input id="longitude" type="number" min="-180" max="180" step="any" placeholder="For example 13.40, or -74.01"><small>East is positive, west is negative. Leave empty to use the listed city.</small></div>
-<div class="field" style="margin-top:14px"><label for="boundary">Day changes at</label><select id="boundary"><option value="zi">23:00 (traditional)</option><option value="midnight">Midnight</option></select></div>
+<div class="field"><label for="birth-place" data-i18n="placeLabel">Place of birth</label><input id="birth-place" list="places" value="Berlin, Germany" autocomplete="off"><datalist id="places"></datalist><small data-i18n="placeHelp">Type to search. If your city is missing, choose the nearest listed city in the same time zone, then enter your longitude under Calculation options.</small></div>
+<details><summary data-i18n="options">Calculation options</summary>
+<label class="pick"><input type="checkbox" id="solar" checked><span data-i18n="useSolar">Use true solar time</span></label>
+<small data-i18n="solarHelp">Sets the day and hour by the sun at the birthplace, as traditional BaZi does. Untick it to use standard time.</small>
+<div class="field" style="margin-top:14px"><label for="longitude" data-i18n="longitudeLabel">Exact longitude (optional)</label><input id="longitude" type="number" min="-180" max="180" step="any" placeholder="For example 13.40, or -74.01" data-i18n-placeholder="longitudeExample"><small data-i18n="longitudeHelp">East is positive, west is negative. Leave empty to use the listed city.</small></div>
+<div class="field" style="margin-top:14px"><label for="boundary" data-i18n="boundaryLabel">Day changes at</label><select id="boundary"><option value="zi" data-i18n="boundaryZi">23:00 (traditional)</option><option value="midnight" data-i18n="boundaryMidnight">Midnight</option></select></div>
 </details>
-<button>Convert</button>
-<small>The details shown first are an example. Everything is calculated in your browser.</small>
+<button data-i18n="convert">Convert</button>
+<small data-i18n="formNote">The details shown first are an example. Everything is calculated in your browser.</small>
 </form>
 </aside>
-<main id="result" aria-live="polite"><p>Loading the calendar…</p></main>
+<main id="result" aria-live="polite"><p data-i18n="loading">Loading the calendar…</p></main>
 <script type="module">
 import { convert } from './src/index.js';
-import { DISCLAIMER } from './src/advice.js';
+import de from './src/i18n/de.js';
+import en from './src/i18n/en.js';
+import es from './src/i18n/es.js';
+import fr from './src/i18n/fr.js';
+import nl from './src/i18n/nl.js';
+import pt from './src/i18n/pt.js';
 
+const LANGUAGES = { en, de, fr, es, pt, nl };
 const $ = (id) => document.getElementById(id);
 
-// City, IANA time zone, longitude (east positive).
+let language = 'en';
+let ui = en.ui;
+/** The converter answers in English. This gives an answer in the chosen language. */
+const t = (english) => LANGUAGES[language].terms?.[english] ?? english;
+const list = (items) => items.map(t).join(', ');
+
+// City, country code, IANA time zone, longitude (east positive).
 const PLACES = [
-  ['Amsterdam, Netherlands', 'Europe/Amsterdam', 4.9], ['Athens, Greece', 'Europe/Athens', 23.73],
-  ['Atlanta, USA', 'America/New_York', -84.39], ['Auckland, New Zealand', 'Pacific/Auckland', 174.76],
-  ['Bangkok, Thailand', 'Asia/Bangkok', 100.5], ['Barcelona, Spain', 'Europe/Madrid', 2.17],
-  ['Beijing, China', 'Asia/Shanghai', 116.41], ['Berlin, Germany', 'Europe/Berlin', 13.4],
-  ['Boston, USA', 'America/New_York', -71.06], ['Brussels, Belgium', 'Europe/Brussels', 4.35],
-  ['Budapest, Hungary', 'Europe/Budapest', 19.04], ['Buenos Aires, Argentina', 'America/Argentina/Buenos_Aires', -58.38],
-  ['Chengdu, China', 'Asia/Shanghai', 104.07], ['Chicago, USA', 'America/Chicago', -87.63],
-  ['Cologne, Germany', 'Europe/Berlin', 6.96], ['Copenhagen, Denmark', 'Europe/Copenhagen', 12.57],
-  ['Dallas, USA', 'America/Chicago', -96.8], ['Delhi, India', 'Asia/Kolkata', 77.21],
-  ['Denver, USA', 'America/Denver', -104.99], ['Dubai, UAE', 'Asia/Dubai', 55.27],
-  ['Dublin, Ireland', 'Europe/Dublin', -6.26], ['Edinburgh, UK', 'Europe/London', -3.19],
-  ['Frankfurt, Germany', 'Europe/Berlin', 8.68], ['Guangzhou, China', 'Asia/Shanghai', 113.26],
-  ['Hamburg, Germany', 'Europe/Berlin', 9.99], ['Hanoi, Vietnam', 'Asia/Bangkok', 105.85],
-  ['Helsinki, Finland', 'Europe/Helsinki', 24.94], ['Hong Kong', 'Asia/Hong_Kong', 114.17],
-  ['Honolulu, USA', 'Pacific/Honolulu', -157.86], ['Houston, USA', 'America/Chicago', -95.37],
-  ['Istanbul, Turkey', 'Europe/Istanbul', 28.98], ['Jakarta, Indonesia', 'Asia/Jakarta', 106.85],
-  ['Johannesburg, South Africa', 'Africa/Johannesburg', 28.05], ['Kuala Lumpur, Malaysia', 'Asia/Kuala_Lumpur', 101.69],
-  ['Lisbon, Portugal', 'Europe/Lisbon', -9.14], ['London, UK', 'Europe/London', -0.13],
-  ['Los Angeles, USA', 'America/Los_Angeles', -118.24], ['Madrid, Spain', 'Europe/Madrid', -3.7],
-  ['Manila, Philippines', 'Asia/Manila', 120.98], ['Melbourne, Australia', 'Australia/Melbourne', 144.96],
-  ['Mexico City, Mexico', 'America/Mexico_City', -99.13], ['Miami, USA', 'America/New_York', -80.19],
-  ['Milan, Italy', 'Europe/Rome', 9.19], ['Montreal, Canada', 'America/Toronto', -73.57],
-  ['Moscow, Russia', 'Europe/Moscow', 37.62], ['Munich, Germany', 'Europe/Berlin', 11.58],
-  ['New York, USA', 'America/New_York', -74.01], ['Oslo, Norway', 'Europe/Oslo', 10.75],
-  ['Paris, France', 'Europe/Paris', 2.35], ['Phoenix, USA', 'America/Phoenix', -112.07],
-  ['Prague, Czechia', 'Europe/Prague', 14.44], ['Rome, Italy', 'Europe/Rome', 12.5],
-  ['San Francisco, USA', 'America/Los_Angeles', -122.42], ['Sao Paulo, Brazil', 'America/Sao_Paulo', -46.63],
-  ['Seattle, USA', 'America/Los_Angeles', -122.33], ['Seoul, South Korea', 'Asia/Seoul', 126.98],
-  ['Shanghai, China', 'Asia/Shanghai', 121.47], ['Singapore', 'Asia/Singapore', 103.82],
-  ['Stockholm, Sweden', 'Europe/Stockholm', 18.07], ['Stuttgart, Germany', 'Europe/Berlin', 9.18],
-  ['Sydney, Australia', 'Australia/Sydney', 151.21], ['Taipei, Taiwan', 'Asia/Taipei', 121.57],
-  ['Tokyo, Japan', 'Asia/Tokyo', 139.69], ['Toronto, Canada', 'America/Toronto', -79.38],
-  ['Vancouver, Canada', 'America/Vancouver', -123.12], ['Vienna, Austria', 'Europe/Vienna', 16.37],
-  ['Warsaw, Poland', 'Europe/Warsaw', 21.01], ['Washington DC, USA', 'America/New_York', -77.04],
-  ['Zurich, Switzerland', 'Europe/Zurich', 8.54],
+  ['Amsterdam', 'NL', 'Europe/Amsterdam', 4.9], ['Athens', 'GR', 'Europe/Athens', 23.73],
+  ['Atlanta', 'US', 'America/New_York', -84.39], ['Auckland', 'NZ', 'Pacific/Auckland', 174.76],
+  ['Bangkok', 'TH', 'Asia/Bangkok', 100.5], ['Barcelona', 'ES', 'Europe/Madrid', 2.17],
+  ['Beijing', 'CN', 'Asia/Shanghai', 116.41], ['Berlin', 'DE', 'Europe/Berlin', 13.4],
+  ['Boston', 'US', 'America/New_York', -71.06], ['Brussels', 'BE', 'Europe/Brussels', 4.35],
+  ['Budapest', 'HU', 'Europe/Budapest', 19.04], ['Buenos Aires', 'AR', 'America/Argentina/Buenos_Aires', -58.38],
+  ['Chengdu', 'CN', 'Asia/Shanghai', 104.07], ['Chicago', 'US', 'America/Chicago', -87.63],
+  ['Cologne', 'DE', 'Europe/Berlin', 6.96], ['Copenhagen', 'DK', 'Europe/Copenhagen', 12.57],
+  ['Dallas', 'US', 'America/Chicago', -96.8], ['Delhi', 'IN', 'Asia/Kolkata', 77.21],
+  ['Denver', 'US', 'America/Denver', -104.99], ['Dubai', 'AE', 'Asia/Dubai', 55.27],
+  ['Dublin', 'IE', 'Europe/Dublin', -6.26], ['Edinburgh', 'GB', 'Europe/London', -3.19],
+  ['Frankfurt', 'DE', 'Europe/Berlin', 8.68], ['Guangzhou', 'CN', 'Asia/Shanghai', 113.26],
+  ['Hamburg', 'DE', 'Europe/Berlin', 9.99], ['Hanoi', 'VN', 'Asia/Bangkok', 105.85],
+  ['Helsinki', 'FI', 'Europe/Helsinki', 24.94], ['Hong Kong', null, 'Asia/Hong_Kong', 114.17],
+  ['Honolulu', 'US', 'Pacific/Honolulu', -157.86], ['Houston', 'US', 'America/Chicago', -95.37],
+  ['Istanbul', 'TR', 'Europe/Istanbul', 28.98], ['Jakarta', 'ID', 'Asia/Jakarta', 106.85],
+  ['Johannesburg', 'ZA', 'Africa/Johannesburg', 28.05], ['Kuala Lumpur', 'MY', 'Asia/Kuala_Lumpur', 101.69],
+  ['Lisbon', 'PT', 'Europe/Lisbon', -9.14], ['London', 'GB', 'Europe/London', -0.13],
+  ['Los Angeles', 'US', 'America/Los_Angeles', -118.24], ['Madrid', 'ES', 'Europe/Madrid', -3.7],
+  ['Manila', 'PH', 'Asia/Manila', 120.98], ['Melbourne', 'AU', 'Australia/Melbourne', 144.96],
+  ['Mexico City', 'MX', 'America/Mexico_City', -99.13], ['Miami', 'US', 'America/New_York', -80.19],
+  ['Milan', 'IT', 'Europe/Rome', 9.19], ['Montreal', 'CA', 'America/Toronto', -73.57],
+  ['Moscow', 'RU', 'Europe/Moscow', 37.62], ['Munich', 'DE', 'Europe/Berlin', 11.58],
+  ['New York', 'US', 'America/New_York', -74.01], ['Oslo', 'NO', 'Europe/Oslo', 10.75],
+  ['Paris', 'FR', 'Europe/Paris', 2.35], ['Phoenix', 'US', 'America/Phoenix', -112.07],
+  ['Prague', 'CZ', 'Europe/Prague', 14.44], ['Rome', 'IT', 'Europe/Rome', 12.5],
+  ['San Francisco', 'US', 'America/Los_Angeles', -122.42], ['Sao Paulo', 'BR', 'America/Sao_Paulo', -46.63],
+  ['Seattle', 'US', 'America/Los_Angeles', -122.33], ['Seoul', 'KR', 'Asia/Seoul', 126.98],
+  ['Shanghai', 'CN', 'Asia/Shanghai', 121.47], ['Singapore', null, 'Asia/Singapore', 103.82],
+  ['Stockholm', 'SE', 'Europe/Stockholm', 18.07], ['Stuttgart', 'DE', 'Europe/Berlin', 9.18],
+  ['Sydney', 'AU', 'Australia/Sydney', 151.21], ['Taipei', 'TW', 'Asia/Taipei', 121.57],
+  ['Tokyo', 'JP', 'Asia/Tokyo', 139.69], ['Toronto', 'CA', 'America/Toronto', -79.38],
+  ['Vancouver', 'CA', 'America/Vancouver', -123.12], ['Vienna', 'AT', 'Europe/Vienna', 16.37],
+  ['Warsaw', 'PL', 'Europe/Warsaw', 21.01], ['Washington DC', 'US', 'America/New_York', -77.04],
+  ['Zurich', 'CH', 'Europe/Zurich', 8.54],
 ];
+function placeName([city, country], code) {
+  const { locale, cities, countries } = LANGUAGES[code];
+  const name = cities?.[city] ?? city;
+  return country ? `${name}, ${countries?.[country] ?? new Intl.DisplayNames(locale, { type: 'region' }).of(country)}` : name;
+}
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+/** Finds the typed place by its name in the chosen language or in English. */
+const findPlace = () => PLACES.find((place) => [language, 'en'].some((code) => plain(placeName(place, code)) === plain($('birth-place').value)));
+
 const PERIODS = [
-  ['00:00-01:00', 'Rat hour, after midnight'], ['01:00-03:00', 'Ox hour'], ['03:00-05:00', 'Tiger hour'],
-  ['05:00-07:00', 'Rabbit hour'], ['07:00-09:00', 'Dragon hour'], ['09:00-11:00', 'Snake hour'],
-  ['11:00-13:00', 'Horse hour'], ['13:00-15:00', 'Goat hour'], ['15:00-17:00', 'Monkey hour'],
-  ['17:00-19:00', 'Rooster hour'], ['19:00-21:00', 'Dog hour'], ['21:00-23:00', 'Pig hour'],
-  ['23:00-00:00', 'Rat hour, before midnight'],
+  ['00:00-01:00', 'Rat', 'afterMidnight'], ['01:00-03:00', 'Ox'], ['03:00-05:00', 'Tiger'], ['05:00-07:00', 'Rabbit'],
+  ['07:00-09:00', 'Dragon'], ['09:00-11:00', 'Snake'], ['11:00-13:00', 'Horse'], ['13:00-15:00', 'Goat'],
+  ['15:00-17:00', 'Monkey'], ['17:00-19:00', 'Rooster'], ['19:00-21:00', 'Dog'], ['21:00-23:00', 'Pig'],
+  ['23:00-00:00', 'Rat', 'beforeMidnight'],
 ];
-$('places').innerHTML = PLACES.map(([name]) => `<option value="${name}">`).join('');
-$('birth-period').innerHTML = PERIODS.map(([range, name]) => `<option value="${range}">${range.replace('-', ' to ')} (${name})</option>`).join('');
-$('birth-period').value = '09:00-11:00';
+
+/** ?lang=de in the address wins, then the visitor's last choice, then the browser's languages. */
+function firstLanguage() {
+  let saved;
+  try { saved = localStorage.getItem('language'); } catch { /* storage may be blocked */ }
+  const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...navigator.languages];
+  return wanted.map((code) => code?.slice(0, 2).toLowerCase()).find((code) => Object.hasOwn(LANGUAGES, code)) ?? 'en';
+}
+function remember(code) {
+  try { localStorage.setItem('language', code); } catch { /* storage may be blocked */ }
+}
+
+function setLanguage(code) {
+  const place = findPlace();
+  const period = $('birth-period').value || '09:00-11:00';
+  language = code;
+  ui = LANGUAGES[code].ui;
+  document.documentElement.lang = LANGUAGES[code].locale;
+  $('language').value = code;
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = ui[el.dataset.i18n];
+  for (const el of document.querySelectorAll('[data-i18n-label]')) el.ariaLabel = ui[el.dataset.i18nLabel];
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = ui[el.dataset.i18nPlaceholder];
+  $('places').innerHTML = PLACES.map((p) => `<option value="${placeName(p, code)}">`).join('');
+  if (place) $('birth-place').value = placeName(place, code);
+  $('birth-period').innerHTML = PERIODS.map(([range, animal, part]) => `<option value="${range}">${ui.period(...range.split('-'), t(animal), part && ui[part])}</option>`).join('');
+  $('birth-period').value = period;
+}
+$('language').innerHTML = Object.entries(LANGUAGES).map(([code, { name }]) => `<option value="${code}" lang="${code}">${name}</option>`).join('');
 
 const mode = () => document.querySelector('[name=mode]:checked').value;
 function showMode() {
@@ -133,135 +179,127 @@ function showMode() {
 }
 
 const ANIMALS = { Rat: '鼠', Ox: '牛', Tiger: '虎', Rabbit: '兔', Dragon: '龙', Snake: '蛇', Horse: '马', Goat: '羊', Monkey: '猴', Rooster: '鸡', Dog: '狗', Pig: '猪' };
-
-function ordinal(n) {
-  const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] ?? 'th';
-  return n + suffix;
-}
+const chinese = (text) => `(<span lang="zh">${text}</span>)`;
 
 function pillarHtml(name, pillar) {
-  if (!pillar) return `<div><h4>${name}</h4><div class="none">Needs a birth time</div></div>`;
+  if (!pillar) return `<div><h4>${name}</h4><div class="none">${ui.needsTime}</div></div>`;
   const { stem, branch } = pillar;
   return `<div><h4>${name}</h4>
-    <div class="cell ${stem.element}"><b lang="zh">${stem.chinese}</b>${stem.pinyin}<br>${stem.polarity} ${stem.element}</div>
-    <div class="cell ${branch.element}"><b lang="zh">${branch.chinese}</b>${branch.pinyin}<br>${branch.animal}, ${branch.element}</div></div>`;
+    <div class="cell ${stem.element}"><b lang="zh">${stem.chinese}</b>${stem.pinyin}<br>${ui.polar(stem.polarity, t(stem.element))}</div>
+    <div class="cell ${branch.element}"><b lang="zh">${branch.chinese}</b>${branch.pinyin}<br>${t(branch.animal)}, ${t(branch.element)}</div></div>`;
 }
 
-const tiles = (list) => `<div class="tiles">${list.map(([element, label]) => `<div class="cell ${element}"><strong>${element}</strong>${label}</div>`).join('')}</div>`;
+const tiles = (elements, first, others) => `<div class="tiles">${elements.map((element, i) => `<div class="cell ${element}"><strong>${t(element)}</strong>${i ? others : first}</div>`).join('')}</div>`;
 
 function analysisHtml(a) {
-  if (!a) return '<h3>Strength and favourable elements</h3><p>These need all Four Pillars, so please add a time of birth.</p>';
+  if (!a) return `<h3>${ui.analysisTitle}</h3><p>${ui.analysisNeedsTime}</p>`;
   const { strength, specialPattern, favourable, unfavourable, reason } = a;
-  return `<h3>Day Master strength: ${strength.english} (<span lang="zh">${strength.chinese}</span>)</h3>
-    ${specialPattern ? `<p>This chart follows a special structure: ${specialPattern.english} (<span lang="zh">${specialPattern.chinese}</span>).</p>` : ''}
-    <h3>Favourable elements</h3>
-    ${tiles(favourable.map((e, i) => [e, i ? 'Also favourable' : 'Most favourable']))}
-    ${reason.english ? `<p class="soft">Main reason: ${reason.english} (<span lang="zh">${reason.chinese}</span>).</p>` : ''}
-    <h3>Unfavourable elements</h3>
-    ${tiles(unfavourable.map((e, i) => [e, i ? 'Also unfavourable' : 'Most unfavourable']))}
-    <p class="soft">Strength and favourable elements are calculated with the open-source project Mingyu. Schools of BaZi differ, so a practitioner may judge a chart differently.</p>`;
+  return `<h3>${ui.strength}${ui.colon} ${t(strength.english)} ${chinese(strength.chinese)}</h3>
+    ${specialPattern ? `<p>${ui.specialPattern}${ui.colon} ${t(specialPattern.english)} ${chinese(specialPattern.chinese)}.</p>` : ''}
+    <h3>${ui.favourable}</h3>
+    ${tiles(favourable, ui.mostFavourable, ui.alsoFavourable)}
+    ${reason.english ? `<p class="soft">${ui.reason}${ui.colon} ${t(reason.english)} ${chinese(reason.chinese)}.</p>` : ''}
+    <h3>${ui.unfavourable}</h3>
+    ${tiles(unfavourable, ui.mostUnfavourable, ui.alsoUnfavourable)}
+    <p class="soft">${ui.analysisNote}</p>`;
 }
 
+// Heading, then the parts of the advice under it. All are keys of ui.
 const ADVICE_ROWS = [
-  ['Career', [['Industries', 'favorableIndustries'], ['Roles', 'idealRoles'], ['Workplace', 'workEnvironment']]],
-  ['Everyday life', [['Daily habits', 'dailyHabits'], ['Hobbies', 'hobbies'], ['Surroundings', 'environment'], ['Colours', 'colors']]],
-  ['Relationships', [['Social activities', 'socialActivities'], ['Partner qualities', 'partnerQualities']]],
+  ['career', ['favorableIndustries', 'idealRoles', 'workEnvironment']],
+  ['everydayLife', ['dailyHabits', 'hobbies', 'environment', 'colors']],
+  ['relationships', ['socialActivities', 'partnerQualities']],
 ];
-const FENG_SHUI_ROWS = [['Home', 'homeLayout'], ['Office', 'officeSetup'], ['Decoration', 'decorElements'], ['Plants', 'plants']];
+const FENG_SHUI_ROWS = ['homeLayout', 'officeSetup', 'decorElements', 'plants'];
 // Fill in once Feng Shui Haven has a public address. The name then becomes a link.
 const FENG_SHUI_HAVEN_URL = '';
-const phrases = (list) => { const text = list.join(', '); return text[0].toUpperCase() + text.slice(1); };
-const rowsHtml = (rows, source) => `<dl>${rows.map(([label, key]) => `<div><dt>${label}</dt><dd>${phrases(source[key])}</dd></div>`).join('')}</dl>`;
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
+const rowsHtml = (keys, source) => `<dl>${keys.map((key) => `<div><dt>${ui[key]}</dt><dd>${capital(list(source[key]))}</dd></div>`).join('')}</dl>`;
 
 function directionsHtml({ directions, easySteps }) {
-  return `<p>${directions.length ? `It would be helpful if you could ${directions.join(' and ')}. It is understandable that this is sometimes difficult to do. Alternatively, you could` : 'Here are some easy steps. You could'}:</p>
-      <ul>${easySteps.map((step) => `<li>${step}</li>`).join('')}</ul>`;
+  return `<p>${directions.length ? ui.directions(directions.map(t)) : ui.easySteps}</p>
+      <ul>${easySteps.map((step) => `<li>${t(step)}</li>`).join('')}</ul>`;
 }
 
 function adviceHtml(advice, dayMaster) {
   if (!advice) return '';
-  const unfavourable = advice.elementsToAvoid.join(', ').replace(/, ([^,]*)$/, ' and $1');
-  return `<h3>What this suggests for daily life</h3>
-    ${advice.byElement.map((e, i) => `<details class="advice"${i ? '' : ' open'}><summary><i class="${e.element}"></i>${e.element}: ${i ? 'also favourable' : 'most favourable'}</summary>
-      ${ADVICE_ROWS.map(([title, rows]) => `<h4>${title}</h4>${rowsHtml(rows, e)}`).join('')}
-      <h4>Feng shui</h4>${rowsHtml(FENG_SHUI_ROWS.filter(([, key]) => e.fengShui[key]), e.fengShui)}${directionsHtml(e)}</details>`).join('')}
-    <h4>Industries to avoid</h4><p>Those related to ${unfavourable}.</p>
-    <h4>Feng shui to avoid</h4><p>Too much ${unfavourable}.</p>
-    <h4>Communication style of the ${dayMaster.element} Day Master</h4>
-    ${rowsHtml([['Style', 'communicationStyle'], ['Handling conflict', 'conflictResolution']], advice)}
-    <p class="note"><b>More feng shui for your home:</b> ${FENG_SHUI_HAVEN_URL ? `<a href="${FENG_SHUI_HAVEN_URL}">Feng Shui Haven</a>` : 'Feng Shui Haven, coming soon'}.</p>
-    <p class="soft">Most of these suggestions are translated from the open-source project mingpan. The easy steps for your home also draw on general Five Elements associations. They depend only on the elements shown above, so people with the same favourable elements see the same suggestions.</p>`;
+  const avoid = advice.elementsToAvoid.map(t);
+  return `<h3>${ui.adviceTitle}</h3>
+    ${advice.byElement.map((e, i) => `<details class="advice"${i ? '' : ' open'}><summary><i class="${e.element}"></i>${t(e.element)}${ui.colon} ${(i ? ui.alsoFavourable : ui.mostFavourable).toLowerCase()}</summary>
+      ${ADVICE_ROWS.map(([heading, keys]) => `<h4>${ui[heading]}</h4>${rowsHtml(keys, e)}`).join('')}
+      <h4>Feng shui</h4>${rowsHtml(FENG_SHUI_ROWS.filter((key) => e.fengShui[key]), e.fengShui)}${directionsHtml(e)}</details>`).join('')}
+    <h4>${ui.avoidIndustriesTitle}</h4><p>${ui.avoidIndustries(avoid)}</p>
+    <h4>${ui.avoidFengShuiTitle}</h4><p>${ui.avoidFengShui(avoid)}</p>
+    <h4>${ui.communication(t(dayMaster.element))}</h4>
+    ${rowsHtml(['communicationStyle', 'conflictResolution'], advice)}
+    <p class="note"><b>${ui.moreFengShui}${ui.colon}</b> ${FENG_SHUI_HAVEN_URL ? `<a href="${FENG_SHUI_HAVEN_URL}">Feng Shui Haven</a>` : `Feng Shui Haven, ${ui.comingSoon}`}.</p>
+    <p class="soft">${ui.adviceNote}</p>`;
 }
 
 function chartHtml(chart, title) {
   const { year, month, day, hour } = chart.pillars;
+  const { polarity, element, pinyin, chinese: stem } = chart.dayMaster;
   const total = Object.values(chart.elements).reduce((a, b) => a + b);
   return `<article><h3>${title}</h3>
-    <div class="pillars">${pillarHtml('Year', year)}${pillarHtml('Month', month)}${pillarHtml('Day', day)}${pillarHtml('Hour', hour)}</div>
-    <p class="soft">Top row: Heavenly Stems. Bottom row: Earthly Branches.</p>
-    <h3>Day Master: ${chart.dayMaster.polarity} ${chart.dayMaster.element} (${chart.dayMaster.pinyin} <span lang="zh">${chart.dayMaster.chinese}</span>)</h3>
-    <p class="soft">The stem of the day pillar, which stands for the person in a BaZi chart.</p>
-    <h3>Five Elements</h3>
-    ${Object.entries(chart.elements).map(([name, n]) => `<div class="bar"><span>${name}</span><span><i class="${name}" style="width:${(n / total) * 100}%"></i></span><b>${n}</b></div>`).join('')}
-    <div class="note"><b>How to read the Five Elements</b>
-    <p>Lots of people misunderstand the Five Elements. They think that a higher number means more of that element in your destiny, and that a zero means you need to add the missing element. This is completely wrong.</p>
-    <p>Traditional Chinese BaZi analysis is highly complex. The Five Elements are only the second step. A complete BaZi reading has five steps.</p></div>
+    <div class="pillars">${pillarHtml(ui.year, year)}${pillarHtml(ui.month, month)}${pillarHtml(ui.day, day)}${pillarHtml(ui.hour, hour)}</div>
+    <p class="soft">${ui.pillarRows}</p>
+    <h3>${ui.dayMaster}${ui.colon} ${ui.polar(polarity, t(element))} (${pinyin} <span lang="zh">${stem}</span>)</h3>
+    <p class="soft">${ui.dayMasterNote}</p>
+    <h3>${ui.fiveElements}</h3>
+    ${Object.entries(chart.elements).map(([name, n]) => `<div class="bar"><span>${t(name)}</span><span><i class="${name}" style="width:${(n / total) * 100}%"></i></span><b>${n}</b></div>`).join('')}
+    <div class="note"><b>${ui.howToRead}</b>
+    <p>${ui.misunderstood}</p>
+    <p>${ui.fiveSteps}</p></div>
     ${analysisHtml(chart.analysis)}
     ${adviceHtml(chart.advice, chart.dayMaster)}
   </article>`;
 }
 
 function timeHtml({ daylightSavingMinutes, timesUsed, nearHourChange }, clock) {
-  const summer = daylightSavingMinutes.some((m) => m > 0);
-  const minutes = Math.max(...daylightSavingMinutes);
-  const deducted = minutes === 60 ? '1 hour' : `${minutes} minutes`;
-  let text;
-  if (daylightSavingMinutes.length > 1) text = 'The clocks changed on this date, so both daylight saving and standard time are considered.';
-  else if (summer) text = `Daylight saving time was in force at this place and date, so ${deducted} is deducted.`;
-  else text = 'Standard time was in force at this place and date, so no daylight saving is deducted.';
+  const texts = [];
+  if (daylightSavingMinutes.length > 1) texts.push(ui.clocksChanged);
+  else texts.push(daylightSavingMinutes[0] > 0 ? ui.summerTime(daylightSavingMinutes[0]) : ui.standardTime);
   if (clock && timesUsed.length === 1) {
-    const kind = $('solar').checked ? 'true solar time' : 'standard time';
     const [date, time] = timesUsed[0].split('T');
-    text += ` ${clock} on the clock is calculated as ${time} ${kind}${date === $('birth-date').value ? '' : ` on ${date}`}.`;
+    const day = new Intl.DateTimeFormat(LANGUAGES[language].locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+    texts.push(ui.timeUsed(clock, time, $('solar').checked, date === $('birth-date').value ? null : day));
   }
-  if (nearHourChange) text += ' This is within 15 minutes of a change of double-hour, so check the exact birth time. A small difference would change the Hour Pillar.';
-  return `<p class="note"><b>Time adjustment:</b> ${text}</p>`;
+  if (nearHourChange) texts.push(ui.nearHourChange);
+  return `<p class="note"><b>${ui.timeAdjustment}${ui.colon}</b> ${texts.join(' ')}</p>`;
 }
 
 function resultHtml(result, unknown, clock) {
   const { lunarDate, zodiac, charts } = result;
   const solarAnimals = [...new Set(charts.map((c) => c.zodiacBySolarYear))];
   const differs = solarAnimals.some((animal) => animal !== zodiac);
-  const note = result.certain ? '' : `<p class="note">${unknown
-    ? `The birth time matters on this date. ${charts.length} charts are possible, depending on the time of day.`
-    : `${charts.length} charts are possible for this time. The two-hour periods follow the sun, so clock changes such as summer time can shift them.`}</p>`;
-  return `<h2>${ordinal(lunarDate.day)} day of the ${lunarDate.isLeapMonth ? 'leap ' : ''}${ordinal(lunarDate.month)} lunar month, ${lunarDate.year}</h2>
-    <p class="soft"><span lang="zh">${lunarDate.chinese}</span> (${lunarDate.yearPillar.pinyin} year, ${lunarDate.isLeapMonth ? 'leap ' : ''}${ordinal(lunarDate.month)} month, ${ordinal(lunarDate.day)} day)</p>
-    <div class="zodiac"><b lang="zh">${ANIMALS[zodiac]}</b><div><span class="soft">Chinese zodiac sign</span><strong>${zodiac}</strong>Year of the ${lunarDate.yearPillar.stem.element} ${zodiac}${differs ? `<small>BaZi starts the year at Li Chun, around 4 February, which gives ${solarAnimals.join(' or ')}.</small>` : ''}</div></div>
+  const note = result.certain ? '' : `<p class="note">${unknown ? ui.possibleCharts(charts.length) : ui.possibleChartsInPeriod(charts.length)}</p>`;
+  return `<h2>${ui.lunarDate(lunarDate)}</h2>
+    <p class="soft"><span lang="zh">${lunarDate.chinese}</span> (${ui.lunarDateDetail(lunarDate)})</p>
+    <div class="zodiac"><b lang="zh">${ANIMALS[zodiac]}</b><div><span class="soft">${ui.zodiac}</span><strong>${t(zodiac)}</strong>${ui.zodiacYear(t(lunarDate.yearPillar.stem.element), t(zodiac), lunarDate.yearPillar.stem.element)}${differs ? `<small>${ui.liChun(solarAnimals.map(t))}</small>` : ''}</div></div>
     ${timeHtml(result, clock)}
     ${note}
-    ${charts.map((c, i) => chartHtml(c, charts.length > 1 ? `Four Pillars, possibility ${i + 1}` : 'Four Pillars')).join('')}
-    <section class="note"><h3>Disclaimer</h3>${DISCLAIMER.map((text) => `<p>${text}</p>`).join('')}</section>`;
+    ${charts.map((c, i) => chartHtml(c, charts.length > 1 ? `${ui.fourPillars}, ${ui.possibility(i + 1)}` : ui.fourPillars)).join('')}
+    <section class="note"><h3>${ui.disclaimer}</h3>${ui.disclaimerText.map((text) => `<p>${text}</p>`).join('')}</section>`;
 }
 
 function run() {
-  const place = PLACES.find(([name]) => name.toLowerCase() === $('birth-place').value.trim().toLowerCase());
+  const place = findPlace();
   const chosen = mode();
-  const fail = (message) => { $('result').innerHTML = '<h2>Please check your details</h2><p></p>'; $('result').lastChild.textContent = message; };
-  if (!$('birth-date').value) return fail('Enter a complete date of birth.');
-  if (chosen === 'exact' && !$('birth-time').value) return fail('Enter the time of birth, or choose “I don’t know”.');
-  if (!place) return fail('Choose a place of birth from the list.');
+  const fail = (message) => { $('result').innerHTML = '<h2></h2><p></p>'; $('result').firstChild.textContent = ui.checkDetails; $('result').lastChild.textContent = message; };
+  if (!$('birth-date').value) return fail(ui.needsDate);
+  if (chosen === 'exact' && !$('birth-time').value) return fail(ui.needsExactTime);
+  if (!place) return fail(ui.needsPlace);
   try {
     const result = convert({
       date: $('birth-date').value,
       time: { exact: $('birth-time').value, period: $('birth-period').value }[chosen],
-      timeZone: place[1],
-      longitude: $('solar').checked ? ($('longitude').value === '' ? place[2] : Number($('longitude').value)) : undefined,
+      timeZone: place[2],
+      longitude: $('solar').checked ? ($('longitude').value === '' ? place[3] : Number($('longitude').value)) : undefined,
       dayBoundary: $('boundary').value,
     });
     $('result').innerHTML = resultHtml(result, chosen === 'unknown', chosen === 'exact' ? $('birth-time').value : '');
   } catch (error) {
-    fail(error.message);
+    fail(ui.errors[error.code] ?? error.message);
   }
 }
 
@@ -271,7 +309,9 @@ $('form').addEventListener('submit', (event) => {
   run();
   if (matchMedia('(max-width:760px)').matches) $('result').scrollIntoView();
 });
+$('language').addEventListener('change', () => { setLanguage($('language').value); remember(language); run(); });
 showMode();
+setLanguage(firstLanguage());
 run();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -5,7 +5,7 @@
 // for Earth (中央位置, "central position"), which is not a direction. Each entry is [original, translation].
 
 /** By favourable element. */
-const ADVICE = {
+export const ADVICE = {
   Wood: {
     favorableIndustries: [['教育培訓', 'education and training'], ['出版印刷', 'publishing and printing'], ['醫療保健', 'healthcare'], ['時尚服飾', 'fashion and clothing'], ['農林業', 'agriculture and forestry']],
     idealRoles: [['教師', 'teacher'], ['設計師', 'designer'], ['治療師', 'therapist']],
@@ -64,7 +64,7 @@ const ADVICE = {
 };
 
 /** By the element of the Day Master. */
-const COMMUNICATION = {
+export const COMMUNICATION = {
   Wood: { communicationStyle: [['直接溝通', 'direct communication'], ['成長導向溝通', 'growth-oriented communication']], conflictResolution: [['尋求妥協', 'seeking compromise']] },
   Fire: { communicationStyle: [['熱情表達', 'warm expression'], ['激勵型溝通', 'motivating communication']], conflictResolution: [['表達釋放', 'expressing and releasing feelings']] },
   Earth: { communicationStyle: [['穩重踏實', 'calm and down-to-earth'], ['務實具體', 'practical and concrete']], conflictResolution: [['耐心等待', 'waiting patiently']] },
@@ -73,7 +73,7 @@ const COMMUNICATION = {
 };
 
 /** Feng shui by favourable element. */
-const FENG_SHUI = {
+export const FENG_SHUI = {
   Wood: {
     homeLayout: [['通風採光', 'good ventilation and natural light'], ['室內植物', 'indoor plants']],
     officeSetup: [['生長元素', 'elements of growth']],
@@ -107,7 +107,7 @@ const FENG_SHUI = {
 };
 
 /** Directions, which not everyone can follow. sleep applies to the most favourable element only. */
-const DIRECTIONS = {
+export const DIRECTIONS = {
   Wood: { sleep: ['頭向東方', 'sleep with your head towards the east'], other: ['辦公桌面向東方', 'have your desk facing east'] },
   Fire: { sleep: ['頭向南方', 'sleep with your head towards the south'], other: ['南方區域', 'make use of the south area of your home'] },
   Earth: {},
@@ -120,7 +120,7 @@ const DIRECTIONS = {
  * from: the mingpan phrase a step is based on, or null for a general Five Elements association.
  * alsoBrings: another element the step carries. It is not shown to people for whom that element is unfavourable.
  */
-const EASY_STEPS = {
+export const EASY_STEPS = {
   Wood: [
     { text: 'keep a small green plant, such as bamboo, on your desk or windowsill', from: '竹子' },
     { text: 'choose wood or bamboo for small things, such as a tray or a picture frame', from: '木質材料、竹製品' },

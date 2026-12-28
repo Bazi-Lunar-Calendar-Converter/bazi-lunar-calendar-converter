@@ -59,6 +59,8 @@ Most phrases are translated from the open-source project [mingpan](https://githu
 
 `npm run build` writes the complete web page to `dist/`. Upload that folder to any static web host. It needs no server program, and birth details stay in the visitor's browser. To try it locally, serve `dist/` with any static web server.
 
+The page is available in English, German, French, Spanish, European Portuguese and Dutch. It opens in the language of `?lang=` in its address, such as `?lang=de`, then the visitor's last choice, then the browser's language, and otherwise in English. The texts are in `src/i18n/`; the tests fail if a language misses one.
+
 Once Feng Shui Haven has a public address, set `FENG_SHUI_HAVEN_URL` in `web/index.html` to turn its name into a link.
 
 ## Test

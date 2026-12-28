@@ -15,13 +15,16 @@ function solarTime(ms) {
   );
 }
 
+/** An input error. code names the cases a page may want to word itself. */
+const inputError = (code, message) => Object.assign(new RangeError(message), { code });
+
 function parseDate(date) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date ?? '');
   if (!m) throw new RangeError('date must be YYYY-MM-DD');
   const [year, month, day] = m.slice(1).map(Number);
   const ms = Date.UTC(year, month - 1, day);
   if (new Date(ms).toISOString().slice(0, 10) !== date) throw new RangeError(`date does not exist: ${date}`);
-  if (year < 1900 || year > 2100) throw new RangeError('year must be from 1900 to 2100');
+  if (year < 1900 || year > 2100) throw inputError('year', 'year must be from 1900 to 2100');
   return { year, midnight: ms };
 }
 
@@ -124,7 +127,7 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
   if (!timeZone) throw new RangeError('timeZone is required, for example Europe/Berlin');
   if (!['zi', 'midnight'].includes(dayBoundary)) throw new RangeError("dayBoundary must be 'zi' or 'midnight'");
   if (longitude !== undefined && !(Number.isFinite(longitude) && Math.abs(longitude) <= 180)) {
-    throw new RangeError('longitude must be from -180 to 180');
+    throw inputError('longitude', 'longitude must be from -180 to 180');
   }
 
   const standard = standardOffset(timeZone, year);
@@ -144,7 +147,7 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
       if (!found.has(names.join(' '))) found.set(names.join(' '), { names, instant });
     }
   }
-  if (found.size === 0) throw new RangeError(`${date} ${time} was skipped by a clock change in ${timeZone}`);
+  if (found.size === 0) throw inputError('skipped', `${date} ${time} was skipped by a clock change in ${timeZone}`);
 
   const charts = [...found.values()].map(buildChart);
   const exactTimes = /^\d\d:\d\d$/.test(time ?? '') ? [...timesUsed] : [];
