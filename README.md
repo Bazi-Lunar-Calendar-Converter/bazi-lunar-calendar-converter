@@ -29,9 +29,11 @@ The command line uses `--zone` and `--day-boundary` for the last two names.
 
 If a time range, an unknown time or a repeated clock hour allows more than one chart, `certain` is `false` and `charts` lists each one. A range past midnight, such as `23:00-01:00`, covers both ends of the given date. With an unknown time, the hour pillar is `null`.
 
+`daylightSavingMinutes` shows the daylight saving that was deducted. For an exact time, `timesUsed` shows the resulting standard or true solar time.
+
 ## Rules used
 
-- **Lunar date** follows the calendar date at the birthplace and does not change at 23:00.
+- **Lunar date** follows the date in standard time at the birthplace, so a birth just after midnight in summer falls on the previous day. It does not change at 23:00. If the input covers two dates in standard time, the given date is used.
 - **Zodiac animal** is given twice: `zodiac` changes at lunar new year, and `zodiacBySolarYear` changes at Li Chun (立春, about 4 February), as BaZi does.
 - **Year and month pillars** change at the exact moment of the solar term, converted from the birthplace zone.
 - **Day and hour pillars** use local standard time, with daylight saving deducted, or true solar time when `longitude` is given.

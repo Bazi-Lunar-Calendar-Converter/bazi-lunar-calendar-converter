@@ -1,6 +1,6 @@
 import { SolarTime } from 'tyme4ts';
 import { STEMS, BRANCHES, ELEMENTS } from './terms.js';
-import { instantsFor, solarOffset, standardOffset } from './time.js';
+import { instantsFor, offsetAt, solarOffset, standardOffset } from './time.js';
 
 const MINUTE = 60_000;
 const CHINA_OFFSET = 8 * 60 * MINUTE;
@@ -77,6 +77,7 @@ function lunarDateOf(midnight) {
   const lunarDay = solarTime(midnight).getSolarDay().getLunarDay();
   const lunarMonth = lunarDay.getLunarMonth();
   const lunarYear = lunarMonth.getLunarYear();
+  const yearPillar = describePillar(lunarYear.getSixtyCycle().getName());
   return {
     lunarDate: {
       year: lunarYear.getYear(),
@@ -84,8 +85,9 @@ function lunarDateOf(midnight) {
       day: lunarDay.getDay(),
       isLeapMonth: lunarMonth.isLeap(),
       chinese: lunarDay.toString(),
+      yearPillar,
     },
-    zodiac: BRANCHES[lunarYear.getSixtyCycle().getName()[1]].animal,
+    zodiac: yearPillar.branch.animal,
   };
 }
 
@@ -109,10 +111,16 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
 
   const standard = standardOffset(timeZone, year);
   const found = new Map();
+  const daylightSaving = new Set();
+  const timesUsed = new Set();
+  const standardDates = new Set();
   for (const minute of minutesOf(time)) {
     for (const instant of instantsFor(timeZone, midnight + minute * MINUTE)) {
       const offset = longitude === undefined ? standard : solarOffset(longitude, instant);
       const names = pillarsAt(instant, instant + offset, dayBoundary);
+      standardDates.add(Date.parse(new Date(instant + standard).toISOString().slice(0, 10)));
+      daylightSaving.add((offsetAt(timeZone, instant) - standard) / MINUTE);
+      timesUsed.add(new Date(instant + offset).toISOString().slice(0, 16));
       if (time == null) names.pop();
       found.set(names.join(' '), names);
     }
@@ -120,5 +128,14 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
   if (found.size === 0) throw new RangeError(`${date} ${time} was skipped by a clock change in ${timeZone}`);
 
   const charts = [...found.values()].map(buildChart);
-  return { ...lunarDateOf(midnight), certain: charts.length === 1, charts };
+  return {
+    // Just after midnight in summer, standard time is still on the previous day.
+    ...lunarDateOf(standardDates.size === 1 ? [...standardDates][0] : midnight),
+    // Minutes of daylight saving in force. Two values mean the clocks changed within the input.
+    daylightSavingMinutes: [...daylightSaving],
+    // Standard or true solar time behind the day and hour pillars, for an exact birth time.
+    timesUsed: /^\d\d:\d\d$/.test(time ?? '') ? [...timesUsed] : [],
+    certain: charts.length === 1,
+    charts,
+  };
 }
