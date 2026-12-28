@@ -4,12 +4,12 @@ import { analysePillars } from './vendor/mingyu-bazi.js';
 
 const ELEMENTS = { 木: 'Wood', 火: 'Fire', 土: 'Earth', 金: 'Metal', 水: 'Water' };
 
-const STRENGTHS = {
+export const STRENGTHS = {
   极强: 'Very strong', 身强: 'Strong', 偏强: 'Fairly strong', 中和: 'Balanced',
   偏弱: 'Fairly weak', 身弱: 'Weak', 极弱: 'Very weak',
 };
 
-const REASONS = {
+export const REASONS = {
   扶抑: 'supporting a weak Day Master or restraining a strong one',
   扶抑护印: 'supporting the Day Master and protecting its Resource element',
   调候: 'balancing the climate of the birth season',
@@ -26,8 +26,9 @@ const REASONS = {
   曲直顺势泄秀: 'following dominant Wood',
 };
 
+export const OTHER_PATTERN = 'Transformed or special structure';
 const ORDINARY_PATTERN = '普通月令取格候选';
-const SPECIAL_PATTERNS = {
+export const SPECIAL_PATTERNS = {
   从儿格: 'Following Output', 从财格: 'Following Wealth', 从杀格: 'Following Officer', 从势格: 'Following the dominant elements',
   专旺格: 'One dominant element', 曲直格: 'Dominant Wood', 金神格: 'Metal Spirit',
 };
@@ -41,7 +42,7 @@ export function analyse(pillars, instant) {
   return {
     strength: { chinese: strength.status, english: STRENGTHS[strength.status] },
     specialPattern: special
-      ? { chinese: pattern.pattern, english: SPECIAL_PATTERNS[pattern.pattern] ?? 'Transformed or special structure' }
+      ? { chinese: pattern.pattern, english: SPECIAL_PATTERNS[pattern.pattern] ?? OTHER_PATTERN }
       : null,
     // Most useful first.
     favourable: usefulGod.favorableWuxing.map((e) => ELEMENTS[e]),
