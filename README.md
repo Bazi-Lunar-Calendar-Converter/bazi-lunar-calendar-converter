@@ -1,0 +1,50 @@
+# Bazi & Lunar Calendar Converter
+
+Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It calculates the chart only and gives no fortune-telling or interpretation.
+
+## Use
+
+Requires Node.js 20 or later.
+
+```sh
+npm install
+node bin/bazi.js --date 1990-05-15 --time 10:30 --zone Europe/Berlin
+```
+
+```js
+import { convert } from './src/index.js';
+
+convert({ date: '1990-05-15', time: '09:00-11:00', timeZone: 'Europe/Berlin' });
+```
+
+| Input | Meaning |
+|---|---|
+| `date` | Gregorian date at the birthplace, `YYYY-MM-DD`, 1900 to 2100 |
+| `time` | `HH:MM`, or a range `HH:MM-HH:MM` with the end excluded. Omit it if unknown |
+| `timeZone` | Birthplace zone, such as `America/New_York` |
+| `longitude` | Optional, east positive. Switches the day and hour to true solar time |
+| `dayBoundary` | `zi` (default): the day pillar changes at 23:00. `midnight`: at 00:00 |
+
+The command line uses `--zone` and `--day-boundary` for the last two names.
+
+If a time range, an unknown time or a repeated clock hour allows more than one chart, `certain` is `false` and `charts` lists each one. A range past midnight, such as `23:00-01:00`, covers both ends of the given date. With an unknown time, the hour pillar is `null`.
+
+## Rules used
+
+- **Lunar date** follows the calendar date at the birthplace and does not change at 23:00.
+- **Zodiac animal** is given twice: `zodiac` changes at lunar new year, and `zodiacBySolarYear` changes at Li Chun (立春, about 4 February), as BaZi does.
+- **Year and month pillars** change at the exact moment of the solar term, converted from the birthplace zone.
+- **Day and hour pillars** use local standard time, with daylight saving deducted, or true solar time when `longitude` is given.
+- **Five Elements** counts the visible stems and branches. Hidden stems are not counted.
+
+Daylight saving is estimated from the zone's January and July offsets, so it can be wrong for a year in which a country changed its standard time.
+
+## Test
+
+```sh
+npm test
+```
+
+## Credits
+
+Calendar calculations come from [tyme4ts](https://github.com/6tail/tyme4ts) by 6tail, MIT licence.

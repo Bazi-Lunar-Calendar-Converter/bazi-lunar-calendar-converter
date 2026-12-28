@@ -1,0 +1,12 @@
+{
+  "name": "bazi-lunar-calendar-converter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Convert a Gregorian birth date and time to the Chinese lunar date, zodiac animal, Four Pillars (BaZi) and Five Elements.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": { "bazi": "bin/bazi.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "tyme4ts": "^1.5.7" }
+}
