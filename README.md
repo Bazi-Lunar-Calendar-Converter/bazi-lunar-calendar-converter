@@ -1,6 +1,6 @@
 # Bazi & Lunar Calendar Converter
 
-Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It then judges the strength of the Day Master, chooses the favourable elements (喜用神) and gives practical guidance in English.
+Converts a Gregorian birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi, 八字) and Five Elements (五行). It does not yet judge the strength of the Day Master or choose favourable elements.
 
 ## Use
 
@@ -42,17 +42,6 @@ If a time range, an unknown time or a repeated clock hour allows more than one c
 The moments of all 2,412 solar terms that start a BaZi month from 1900 to 2100 were compared with the PyEphem astronomy library. The largest difference was under one minute.
 
 Daylight saving is estimated from the zone's January and July offsets, so it can be wrong for a year in which a country changed its standard time.
-
-## Strength and favourable elements
-
-`charts[].analysis` is present when the hour is known. `src/analysis.js` holds the rules and `src/guidance.js` the English texts.
-
-1. Each position gets a share of the chart: year stem 8, year branch 4, month stem 12, month branch 40, day branch 12, hour stem 12 and hour branch 12. Branches divide their share among their hidden stems.
-2. The shares of the Day Master's own element and the element that feeds it are added. Below 40 the Day Master is weak, above 60 strong, and in between balanced.
-3. A weak Day Master is supported and a strong one is restrained (扶抑). A winter chart with little Fire or a summer chart with little Water also gets a seasonal note (调候).
-4. If support is 12 or less, or 88 or more, the chart may follow a special structure (从格 or 专旺). The result then names no favourable element.
-
-This is one common convention, simplified. It ignores combinations and clashes between branches and luck periods, and schools of BaZi differ.
 
 ## Web page
 

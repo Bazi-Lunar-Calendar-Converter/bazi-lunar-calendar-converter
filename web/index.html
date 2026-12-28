@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Bazi &amp; Lunar Calendar Converter</title>
-<meta name="claude:search" content="A form that converts a Gregorian birth date, time and birthplace into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi), Five Elements, Day Master strength and favourable elements with practical guidance. The person fills in the form and reads the pillars as large coloured Chinese characters beside a red panel. Also known as a BaZi calculator or Chinese birth chart calculator.">
+<meta name="claude:search" content="A form that converts a Gregorian birth date, time and birthplace into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi) and Five Elements. The person fills in the form and reads the pillars as large coloured Chinese characters beside a red panel. Also known as a BaZi calculator or Chinese birth chart calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Serif+SC:wght@700&display=swap">
 <script type="importmap">{"imports":{"tyme4ts":"./vendor/tyme4ts.js"}}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191312);--ink:light-dark(#241614,#f6ece9);--soft:light-dark(#6a5652,#bfaaa5);--line:light-dark(#e6d9d6,#43332f);--red:light-dark(#b3211a,#82170f);--mark:light-dark(#b3211a,#ff8a75)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191312);--ink:light-dark(#241614,#f6ece9);--soft:light-dark(#6a5652,#bfaaa5);--line:light-dark(#e6d9d6,#43332f);--red:light-dark(#b3211a,#82170f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr)}
@@ -40,14 +40,7 @@ summary{padding:10px 0;font-weight:600;cursor:pointer}
 .bar{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:12px;align-items:center;margin:6px 0}
 .bar i{display:block;height:18px;border-radius:2px}
 article+article{border-top:1px solid var(--line);margin-top:32px}
-.scale{position:relative;height:18px;border-radius:2px;background:linear-gradient(90deg,var(--line) 0 40%,var(--soft) 40% 60%,var(--line) 60%);margin-top:14px}
-.scale i{position:absolute;top:-6px;width:6px;height:30px;margin-left:-3px;background:var(--mark);border-radius:2px}
-.ends{display:grid;grid-template-columns:2fr 1fr 2fr;text-align:center;font-size:14px;color:var(--soft);margin-top:8px}
-.guide{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;margin:0 0 24px}
-.guide .cell{align-self:start;margin:0}.guide .cell small{margin:0}.guide .cell strong{display:block;font-size:26px;line-height:1.3}
-.guide ul{margin:10px 0;padding-left:20px}.guide li{margin:4px 0}
-.guide dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:12px 0 0}.guide dt{font-weight:600}.guide dd{margin:0}
-@media(max-width:760px){body{display:block}aside{padding:28px 16px}main{padding:28px 16px}.guide,.guide dl{grid-template-columns:minmax(0,1fr)}.guide{gap:10px}.guide dl{gap:2px}.guide dd{margin-bottom:8px}.pillars{gap:5px}.cell,.none{padding:8px 6px;font-size:13px}}
+@media(max-width:760px){body{display:block}aside{padding:28px 16px}main{padding:28px 16px}.pillars{gap:5px}.cell,.none{padding:8px 6px;font-size:13px}}
 </style></head><body>
 <aside>
 <h1>Bazi &amp; Lunar Calendar Converter</h1>
@@ -148,35 +141,6 @@ function pillarHtml(name, pillar) {
     <div class="cell ${branch.element}"><b lang="zh">${branch.chinese}</b>${branch.pinyin}<br>${branch.animal}, ${branch.element}</div></div>`;
 }
 
-function guideHtml(item, rank) {
-  return `<section class="guide"><div class="cell ${item.element}"><small>${rank}</small><strong>${item.element}</strong>${item.roleName}</div>
-    <div><p>${item.element} is ${item.meaning}.</p>
-    <ul>${item.actions.map((a) => `<li>${a}</li>`).join('')}</ul>
-    <dl><dt>At home</dt><dd>${item.home}</dd><dt>Daily habits</dt><dd>${item.habits}</dd><dt>Work that fits</dt><dd>${item.work}</dd><dt>Colours</dt><dd>${item.colours}</dd><dt>Directions</dt><dd>${item.directions}</dd></dl></div></section>`;
-}
-
-function analysisHtml(a, dayMaster) {
-  if (!a) return '<h3>Strength and favourable elements</h3><p>These need all Four Pillars, so please add a time of birth.</p>';
-  const label = { weak: 'Weak', strong: 'Strong', balanced: 'Balanced', special: 'Special structure' }[a.strength];
-  let html = `<h3>Day Master strength: ${label}</h3>
-    <div class="scale" role="img" aria-label="${a.supportPercent} percent of the chart supports the Day Master"><i style="left:${a.supportPercent}%"></i></div>
-    <div class="ends"><span>Weak</span><span>Balanced</span><span>Strong</span></div>
-    <p>${a.summary}</p>
-    <p class="soft">${a.supportPercent}% of the chart supports your ${dayMaster.element} Day Master, weighted by position and hidden stems. Judged by the birth month alone, it is ${a.seasonState}.</p>`;
-  if (!a.favourable.length) return html;
-  html += `<h3>Your favourable elements, and what to do</h3>
-    ${guideHtml(a.favourable[0], 'Most helpful')}${guideHtml(a.favourable[1], 'Also helpful')}`;
-  if (a.seasonal) {
-    const { season, element, agrees } = a.seasonal;
-    html += `<p class="note"><b>Season:</b> You were born in ${season}, and your chart has little ${element}. ${season === 'winter' ? 'Warmth' : 'Moisture'} helps to balance it. ${agrees
-      ? `This confirms ${element} as a favourable element.`
-      : `This points to ${element}, which differs from the elements above. Use it in small amounts, or ask a practitioner to weigh the two.`}</p>`;
-  }
-  const m = a.moderate[0];
-  return `${html}<h3>Go easy on ${m.element} (${m.roleName})</h3><p>${m.advice}</p>
-    <p class="soft">This guidance follows Chinese tradition. It is for reflection and does not replace medical, legal or financial advice. Schools of BaZi differ, so a practitioner may judge a chart differently.</p>`;
-}
-
 function chartHtml(chart, title) {
   const { year, month, day, hour } = chart.pillars;
   const total = Object.values(chart.elements).reduce((a, b) => a + b);
@@ -189,8 +153,7 @@ function chartHtml(chart, title) {
     ${Object.entries(chart.elements).map(([name, n]) => `<div class="bar"><span>${name}</span><span><i class="${name}" style="width:${(n / total) * 100}%"></i></span><b>${n}</b></div>`).join('')}
     <div class="note"><b>How to read the Five Elements</b>
     <p>Lots of people misunderstand the Five Elements. They think that a higher number means more of that element in your destiny, and that a zero means you need to add the missing element. This is completely wrong.</p>
-    <p>Traditional Chinese BaZi analysis is highly complex. The Five Elements are only the second step. A complete BaZi reading has five steps: the Four Pillars, the Five Elements, the strength of the Day Master, the favourable elements and the practical guidance.</p></div>
-    ${analysisHtml(chart.analysis, chart.dayMaster)}
+    <p>Traditional Chinese BaZi analysis is highly complex. The Five Elements are only the second step. A complete BaZi reading has five steps.</p></div>
   </article>`;
 }
 
