@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bazi-converter": { "type": "http", "url": "https://bazi.fengshuihaven.com/mcp" }
+  }
+}

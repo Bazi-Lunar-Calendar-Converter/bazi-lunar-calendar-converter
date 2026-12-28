@@ -1,0 +1,20 @@
+name: bazi-converter
+services:
+  converter:
+    build: ..
+    restart: unless-stopped
+    environment:
+      OPERATOR_NAME: ${OPERATOR_NAME:?}
+      OPERATOR_ADDRESS: ${OPERATOR_ADDRESS:?}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:?}
+      OPENAI_CHALLENGE: ${OPENAI_CHALLENGE:-}
+      GOOGLE_CHALLENGE: ${GOOGLE_CHALLENGE:-}
+  # Gets and renews the HTTPS certificate by itself. Leave it out if the server already runs a web server on ports 80 and 443.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:?} --to converter:3000
+    volumes: ["caddy_data:/data"]
+volumes:
+  caddy_data:

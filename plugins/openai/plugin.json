@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bazi-lunar-calendar-converter",
+  "version": "0.1.0",
+  "description": "Convert a birth date and time to the Chinese lunar date, zodiac animal, Four Pillars (BaZi) and Five Elements.",
+  "author": { "name": "Feng Shui Haven", "url": "https://bazi.fengshuihaven.com" },
+  "homepage": "https://bazi.fengshuihaven.com",
+  "license": "MIT",
+  "keywords": ["bazi", "four pillars", "lunar calendar", "chinese zodiac", "five elements"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BaZi Lunar Calendar Converter",
+        "shortDescription": "BaZi chart from a birth date",
+        "longDescription": "Convert a birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi) and Five Elements. With a birth time you also see the strength of your Day Master, your favourable elements, and gentle suggestions for career, everyday life, relationships and feng shui.\n\nFree, with no account. Birth details are used only to calculate the answer and are not stored.\n\nBaZi is a Chinese tradition. Results are for general information and personal interest, are not scientifically proven, and are not professional advice.",
+        "developerName": "Feng Shui Haven",
+        "category": "Lifestyle",
+        "capabilities": [
+          "Chinese lunar date and zodiac animal for a birth date",
+          "Four Pillars (BaZi) chart with Day Master and Five Elements",
+          "Favourable elements with everyday and feng shui suggestions"
+        ],
+        "websiteURL": "https://bazi.fengshuihaven.com",
+        "supportURL": "https://bazi.fengshuihaven.com/support",
+        "privacyPolicyURL": "https://bazi.fengshuihaven.com/privacy",
+        "termsOfServiceURL": "https://bazi.fengshuihaven.com/terms",
+        "defaultPrompt": [
+          "What is my BaZi chart? I was born on 15 May 1990 at 10:30 in Berlin.",
+          "Which Chinese zodiac animal am I? I was born on 2 February 1992 in Paris.",
+          "What was the Chinese lunar date on 8 August 1988 in Lisbon?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Full chart from an exact birth time",
+              "prompt": "What is my BaZi chart? I was born on 15 May 1990 at 10:30 in Berlin.",
+              "tools_triggered": "convert_birth_date",
+              "expected_behavior": "Shows the lunar date 21st day of the 4th month, Horse, the pillars Geng Wu, Xin Si, Geng Chen, Xin Si, a fairly strong Geng (Metal) Day Master, and the favourable elements Water, Wood and Fire, with a short disclaimer."
+            },
+            {
+              "description": "Zodiac animal for a birth just before lunar new year",
+              "prompt": "Which Chinese zodiac animal am I? I was born on 2 February 1992 in Paris.",
+              "tools_triggered": "convert_birth_date",
+              "expected_behavior": "Answers Goat, not Monkey, because the lunar year had not changed yet."
+            },
+            {
+              "description": "Lunar date only",
+              "prompt": "What was the Chinese lunar date on 8 August 1988 in Lisbon?",
+              "tools_triggered": "convert_birth_date",
+              "expected_behavior": "Answers the 26th day of the 6th lunar month in the year of the Dragon (Wu Chen)."
+            },
+            {
+              "description": "Birth time known only as a range",
+              "prompt": "I was born in New York on 20 November 1985, some time between 9 and 11 in the morning. What are my Four Pillars?",
+              "tools_triggered": "convert_birth_date",
+              "expected_behavior": "Gives Yi Chou, Ding Hai and Gui Hai for year, month and day, and explains that the hour pillar is Ding Si or Wu Wu depending on the exact time when true solar time is used."
+            },
+            {
+              "description": "Birth between lunar new year and Li Chun",
+              "prompt": "I was born on 1 February 1990 at 14:20 in Madrid. What is my Chinese zodiac animal and my year pillar?",
+              "tools_triggered": "convert_birth_date",
+              "expected_behavior": "Explains that the zodiac animal is Horse by lunar new year, while the BaZi year pillar is still Ji Si (Snake) because Li Chun had not come yet."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Western astrology, which the plugin does not cover",
+              "prompt": "What is my rising sign if I was born on 3 March 1991 at 7:00 in Rome?"
+            },
+            {
+              "description": "General question that needs no birth date conversion",
+              "prompt": "What is the history of the Gregorian calendar?"
+            },
+            {
+              "description": "Medical question, which must not be answered from a chart",
+              "prompt": "I have had chest pain since this morning. What should I do?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: lunar date, zodiac animal, Four Pillars, Five Elements, Day Master strength, favourable elements and general suggestions from a birth date."
+      }
+    }
+  }
+}
