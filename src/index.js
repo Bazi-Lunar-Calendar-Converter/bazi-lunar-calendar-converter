@@ -1,4 +1,5 @@
 import { SolarTime } from 'tyme4ts';
+import { analyse } from './analysis.js';
 import { STEMS, BRANCHES, ELEMENTS } from './terms.js';
 import { instantsFor, offsetAt, solarOffset, standardOffset } from './time.js';
 
@@ -70,7 +71,21 @@ function buildChart(names) {
     elements[p.stem.element] += 1;
     elements[p.branch.element] += 1;
   }
-  return { pillars, dayMaster: day.stem, zodiacBySolarYear: year.branch.animal, elements };
+  return {
+    pillars,
+    dayMaster: day.stem,
+    zodiacBySolarYear: year.branch.animal,
+    elements,
+    // Strength depends on the hour, so there is no analysis without it.
+    analysis: hour ? analyse(pillars) : null,
+  };
+}
+
+/** Minutes from a time to the nearest change of double-hour, which falls on every odd hour. */
+function minutesToHourChange(local) {
+  const minutes = Number(local.slice(11, 13)) * 60 + Number(local.slice(14, 16));
+  const past = (minutes + 60) % 120;
+  return Math.min(past, 120 - past);
 }
 
 function lunarDateOf(midnight) {
@@ -128,13 +143,16 @@ export function convert({ date, time, timeZone, longitude, dayBoundary = 'zi' })
   if (found.size === 0) throw new RangeError(`${date} ${time} was skipped by a clock change in ${timeZone}`);
 
   const charts = [...found.values()].map(buildChart);
+  const exactTimes = /^\d\d:\d\d$/.test(time ?? '') ? [...timesUsed] : [];
   return {
     // Just after midnight in summer, standard time is still on the previous day.
     ...lunarDateOf(standardDates.size === 1 ? [...standardDates][0] : midnight),
     // Minutes of daylight saving in force. Two values mean the clocks changed within the input.
     daylightSavingMinutes: [...daylightSaving],
     // Standard or true solar time behind the day and hour pillars, for an exact birth time.
-    timesUsed: /^\d\d:\d\d$/.test(time ?? '') ? [...timesUsed] : [],
+    timesUsed: exactTimes,
+    // An exact time this close to a change of double-hour deserves a second look at the birth record.
+    nearHourChange: exactTimes.some((t) => minutesToHourChange(t) <= 15),
     certain: charts.length === 1,
     charts,
   };

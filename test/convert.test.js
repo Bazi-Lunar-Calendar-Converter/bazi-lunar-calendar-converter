@@ -102,3 +102,8 @@ test('rejects invalid input', () => {
   assert.throws(() => convert({ date: '2001-02-20', time: '12:00' }), /timeZone is required/);
   assert.throws(() => convert({ date: '2024-03-31', time: '02:30', timeZone: 'Europe/Berlin' }), /skipped/);
 });
+
+test('flags an exact time close to a change of double-hour', () => {
+  const at = (time) => convert({ date: '2000-01-01', time, timeZone: CHINA }).nearHourChange;
+  assert.deepEqual(['10:46', '11:10', '10:30', '23:55'].map(at), [true, true, false, false]);
+});

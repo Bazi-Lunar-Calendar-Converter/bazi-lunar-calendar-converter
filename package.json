@@ -6,7 +6,8 @@
   "type": "module",
   "exports": "./src/index.js",
   "bin": { "bazi": "bin/bazi.js" },
-  "scripts": { "test": "node --test" },
+  "scripts": { "test": "node --test test/*.test.js",
+    "build": "node scripts/build-web.js" },
   "engines": { "node": ">=20" },
   "dependencies": { "tyme4ts": "^1.5.7" }
 }

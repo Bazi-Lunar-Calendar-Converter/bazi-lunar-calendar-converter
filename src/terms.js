@@ -31,3 +31,9 @@ export const BRANCHES = {
 };
 
 export const ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+
+// Stems hidden in each branch (藏干), in the order main, middle, residual.
+export const HIDDEN_STEMS = {
+  子: '癸', 丑: '己癸辛', 寅: '甲丙戊', 卯: '乙', 辰: '戊乙癸', 巳: '丙庚戊',
+  午: '丁己', 未: '己丁乙', 申: '庚壬戊', 酉: '辛', 戌: '戊辛丁', 亥: '壬甲',
+};
