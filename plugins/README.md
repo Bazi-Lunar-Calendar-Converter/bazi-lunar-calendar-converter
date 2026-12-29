@@ -14,7 +14,7 @@ Needs a server with Docker, and a DNS record that points the address to it. The 
 
 ```sh
 cd deploy
-cp .env.example .env   # add the postal address
+cp .env.example .env   # check the details
 docker compose up -d --build
 ```
 
