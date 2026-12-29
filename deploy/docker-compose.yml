@@ -1,16 +1,20 @@
 name: bazi-converter
 services:
+  # Reachable only from the server itself. The web server that already runs there passes requests on to it.
   converter:
     build: ..
     restart: unless-stopped
+    mem_limit: 512m
+    ports: ["127.0.0.1:${LOCAL_PORT:-3100}:3000"]
     environment:
       OPERATOR_NAME: ${OPERATOR_NAME:?}
       OPERATOR_ADDRESS: ${OPERATOR_ADDRESS:?}
       CONTACT_EMAIL: ${CONTACT_EMAIL:?}
       OPENAI_CHALLENGE: ${OPENAI_CHALLENGE:-}
       GOOGLE_CHALLENGE: ${GOOGLE_CHALLENGE:-}
-  # Gets and renews the HTTPS certificate by itself. Leave it out if the server already runs a web server on ports 80 and 443.
+  # Only for a server without another web server: docker compose --profile own-https up -d --build
   caddy:
+    profiles: [own-https]
     image: caddy:2-alpine
     restart: unless-stopped
     ports: ["80:80", "443:443"]

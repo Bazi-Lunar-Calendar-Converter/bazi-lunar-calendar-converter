@@ -3,7 +3,7 @@
   "name": "bazi-lunar-calendar-converter",
   "version": "0.1.0",
   "description": "Convert a birth date and time to the Chinese lunar date, zodiac animal, Four Pillars (BaZi) and Five Elements.",
-  "author": { "name": "Feng Shui Haven", "url": "https://bazi.fengshuihaven.com" },
+  "author": { "name": "Neo Asien GmbH", "url": "https://bazi.fengshuihaven.com" },
   "homepage": "https://bazi.fengshuihaven.com",
   "license": "MIT",
   "keywords": ["bazi", "four pillars", "lunar calendar", "chinese zodiac", "five elements"],
@@ -13,7 +13,7 @@
         "displayName": "BaZi Lunar Calendar Converter",
         "shortDescription": "BaZi chart from a birth date",
         "longDescription": "Convert a birth date and time into the Chinese lunar date, zodiac animal, Four Pillars of Destiny (BaZi) and Five Elements. With a birth time you also see the strength of your Day Master, your favourable elements, and gentle suggestions for career, everyday life, relationships and feng shui.\n\nFree, with no account. Birth details are used only to calculate the answer and are not stored.\n\nBaZi is a Chinese tradition. Results are for general information and personal interest, are not scientifically proven, and are not professional advice.",
-        "developerName": "Feng Shui Haven",
+        "developerName": "Neo Asien GmbH",
         "category": "Lifestyle",
         "capabilities": [
           "Chinese lunar date and zodiac animal for a birth date",

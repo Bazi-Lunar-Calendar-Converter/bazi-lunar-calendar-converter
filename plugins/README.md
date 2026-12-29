@@ -6,17 +6,19 @@ Every platform uses the same service: `server/` offers the converter as one MCP 
 - `openai/`: the ChatGPT plugin. `sh scripts/build-openai-plugin.sh` packs the ZIP to upload.
 - Gemini: no files. The service address goes into Google Connected Console.
 
-The address `bazi.fengshuihaven.com` is an assumption. If it changes, replace it in both folders and in `deploy/.env`.
+If the address `bazi.fengshuihaven.com` changes, replace it in both folders, in `deploy/.env` and in `deploy/nginx-bazi.conf`.
 
 ## Run the service
 
-Needs a server with Docker, and a DNS record that points the address to it.
+Needs a server with Docker, and a DNS record that points the address to it. The service listens only on the server itself, on port 3100, so it can share a server with other sites.
 
 ```sh
 cd deploy
-cp .env.example .env   # fill in
+cp .env.example .env   # add the postal address
 docker compose up -d --build
 ```
+
+Then let the existing web server pass `bazi.fengshuihaven.com` on to port 3100. For nginx, use `deploy/nginx-bazi.conf` and add HTTPS with certbot. On a server with no other web server, run `docker compose --profile own-https up -d --build` instead.
 
 After adding a verification token to `.env`, run `docker compose up -d` again. To test without Docker: `npm ci && npm run build`, then `cd server && npm ci && npm test`.
 
