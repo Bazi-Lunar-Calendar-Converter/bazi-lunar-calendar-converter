@@ -10,7 +10,7 @@ If the address `bazi.fengshuihaven.com` changes, replace it in both folders, in 
 
 ## Run the service
 
-**Without Docker** (systemd): `sh scripts/build-server-package.sh` packs everything into one archive. On the server, unpack it and run `bash bazi-converter/deploy/install.sh` as root. Run it again with a newer package to update. `/opt/bazi-converter/.env` is kept.
+**Without Docker** (systemd): `sh scripts/build-server-package.sh` packs everything into one archive. On the server, unpack it and run `bash bazi-converter/deploy/install.sh` as root. Run it again with a newer package to update. `/opt/bazi-converter/.env` is kept. Then `bash bazi-converter/deploy/connect-nginx.sh` adds the site and a certificate to the nginx that already runs, and undoes its change if anything fails.
 
 **With Docker:** needs a server with Docker, and a DNS record that points the address to it. The service listens only on the server itself, on port 3100, so it can share a server with other sites.
 
