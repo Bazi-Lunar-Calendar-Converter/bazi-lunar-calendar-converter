@@ -1,0 +1,21 @@
+[Unit]
+Description=BaZi and Lunar Calendar Converter
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/bazi-converter/app
+ExecStart=/opt/bazi-converter/node/bin/node --env-file=/opt/bazi-converter/.env server/index.js
+# Reachable only from this server. nginx passes requests on.
+Environment=HOST=127.0.0.1 PORT=3100
+DynamicUser=yes
+Restart=always
+RestartSec=3
+MemoryMax=400M
+CPUQuota=50%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

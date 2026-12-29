@@ -10,7 +10,9 @@ If the address `bazi.fengshuihaven.com` changes, replace it in both folders, in 
 
 ## Run the service
 
-Needs a server with Docker, and a DNS record that points the address to it. The service listens only on the server itself, on port 3100, so it can share a server with other sites.
+**Without Docker** (systemd): `sh scripts/build-server-package.sh` packs everything into one archive. On the server, unpack it and run `bash bazi-converter/deploy/install.sh` as root. Run it again with a newer package to update. `/opt/bazi-converter/.env` is kept.
+
+**With Docker:** needs a server with Docker, and a DNS record that points the address to it. The service listens only on the server itself, on port 3100, so it can share a server with other sites.
 
 ```sh
 cd deploy
@@ -20,6 +22,6 @@ docker compose up -d --build
 
 Then let the existing web server pass `bazi.fengshuihaven.com` on to port 3100. For nginx, use `deploy/nginx-bazi.conf` and add HTTPS with certbot. On a server with no other web server, run `docker compose --profile own-https up -d --build` instead.
 
-After adding a verification token to `.env`, run `docker compose up -d` again. To test without Docker: `npm ci && npm run build`, then `cd server && npm ci && npm test`.
+After adding a verification token to `.env`, run `docker compose up -d` or `systemctl restart bazi-converter`. To test without Docker: `npm ci && npm run build`, then `cd server && npm ci && npm test`.
 
 The texts in `server/pages.js` are drafts and have not been checked by a lawyer.

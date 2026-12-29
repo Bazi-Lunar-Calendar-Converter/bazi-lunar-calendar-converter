@@ -95,5 +95,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const port = Number(process.env.PORT ?? 3000);
   createApp({ ...settings, openaiChallenge: process.env.OPENAI_CHALLENGE, googleChallenge: process.env.GOOGLE_CHALLENGE })
-    .listen(port, () => console.log(`Listening on port ${port}`));
+    .listen(port, process.env.HOST ?? '0.0.0.0', () => console.log(`Listening on port ${port}`));
 }

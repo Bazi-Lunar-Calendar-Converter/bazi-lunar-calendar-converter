@@ -2,3 +2,4 @@ node_modules/
 dist/
 .env
 *.plugin.zip
+bazi-server.tar.gz
