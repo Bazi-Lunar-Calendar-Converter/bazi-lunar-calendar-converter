@@ -2,7 +2,7 @@
 
 Every platform uses the same service: `server/` offers the converter as one MCP tool at `/mcp`, and serves the web page, `/privacy`, `/terms` and `/support`.
 
-- `claude/`: the Claude plugin. In the developer portal, give `plugins/claude` as the plugin path. Submit `https://bazi.fengshuihaven.com/mcp` as an MCP connector too.
+- `claude/`: the Claude plugin. In the developer portal, give `plugins/claude` as the plugin path; without it, the portal checks the whole repository and refuses it. Submit `https://bazi.fengshuihaven.com/mcp` as an MCP connector too.
 - `openai/`: the ChatGPT plugin. `sh scripts/build-openai-plugin.sh` packs the ZIP to upload.
 - Gemini: no files. The service address goes into Google Connected Console.
 

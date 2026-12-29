@@ -86,7 +86,7 @@ test('serves the logo at the fixed address given to the directories', async () =
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'image/png');
   const bytes = Buffer.from(await res.arrayBuffer());
-  for (const copy of ['../../plugins/claude/logo.png', '../../plugins/openai/assets/logo.png']) {
+  for (const copy of ['../../plugins/claude/.claude-plugin/icon.png', '../../plugins/openai/assets/logo.png']) {
     assert.ok(bytes.equals(await readFile(new URL(copy, import.meta.url))), copy);
   }
 });
