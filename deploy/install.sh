@@ -13,8 +13,8 @@ if ! systemctl is-active --quiet bazi-converter && ss -ltn | grep -q ':3100 '; t
   echo "Port 3100 is already in use. Nothing was changed."; exit 1
 fi
 case $(uname -m) in
-  x86_64) ARCH=x64; SUM=d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2 ;;
-  aarch64) ARCH=arm64; SUM=2c80687029b236cb3db838be270e061391b6cee0bf32ac9aa303a3f15c405152 ;;
+  x86_64) ARCH=x64; SUM=041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463 ;;
+  aarch64) ARCH=arm64; SUM=c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85 ;;
   *) echo "Unsupported processor: $(uname -m)"; exit 1 ;;
 esac
 
@@ -22,9 +22,9 @@ mkdir -p "$HOME_DIR"
 if [ "$("$HOME_DIR/node/bin/node" --version 2>/dev/null || true)" != "$VERSION" ]; then
   echo "Downloading Node.js $VERSION, used by this service only..."
   WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
-  curl -fsSL -o "$WORK/node.tar.xz" "https://nodejs.org/dist/$VERSION/node-$VERSION-linux-$ARCH.tar.xz"
-  echo "$SUM  $WORK/node.tar.xz" | sha256sum -c --quiet
-  mkdir "$WORK/node" && tar -xJf "$WORK/node.tar.xz" -C "$WORK/node" --strip-components=1
+  curl -fsSL -o "$WORK/node.tar.gz" "https://nodejs.org/dist/$VERSION/node-$VERSION-linux-$ARCH.tar.gz"
+  echo "$SUM  $WORK/node.tar.gz" | sha256sum -c --quiet
+  mkdir "$WORK/node" && tar -xzf "$WORK/node.tar.gz" -C "$WORK/node" --strip-components=1
   rm -rf "$HOME_DIR/node" && mv "$WORK/node" "$HOME_DIR/node"
 fi
 
