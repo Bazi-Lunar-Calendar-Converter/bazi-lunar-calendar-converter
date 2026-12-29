@@ -7,6 +7,6 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp -R "$root/plugins/openai/." "$work/"
 cp -R "$root/plugins/claude/skills" "$work/skills"
-rm -f "$out" "$work/assets/icon.svg"
+rm -f "$out"
 (cd "$work" && zip -qrX "$out" .)
 echo "$out"

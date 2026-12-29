@@ -5,7 +5,11 @@
   "description": "Convert a birth date and time to the Chinese lunar date, zodiac animal, Four Pillars (BaZi) and Five Elements, with favourable elements and gentle everyday and feng shui suggestions.",
   "author": { "name": "Neo Asien GmbH", "url": "https://bazi.fengshuihaven.com" },
   "homepage": "https://bazi.fengshuihaven.com",
+  "icon": "./logo.png",
+  "documentationUrl": "https://bazi.fengshuihaven.com/support",
+  "supportUrl": "https://bazi.fengshuihaven.com/support",
   "privacyPolicyUrl": "https://bazi.fengshuihaven.com/privacy",
+  "termsOfServiceUrl": "https://bazi.fengshuihaven.com/terms",
   "license": "MIT",
   "keywords": ["bazi", "four pillars", "lunar calendar", "chinese zodiac", "five elements"]
 }

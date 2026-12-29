@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
@@ -78,4 +79,14 @@ test('serves the legal pages with the operator, escaped', async () => {
 test('does not serve files outside the web page folder', async () => {
   assert.equal((await fetch(`${base}/..%2fpackage.json`)).status, 404);
   assert.equal((await fetch(`${base}/%2e%2e/package.json`)).status, 404);
+});
+
+test('serves the logo at the fixed address given to the directories', async () => {
+  const res = await fetch(`${base}/logo.png`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'image/png');
+  const bytes = Buffer.from(await res.arrayBuffer());
+  for (const copy of ['../../plugins/claude/logo.png', '../../plugins/openai/assets/logo.png']) {
+    assert.ok(bytes.equals(await readFile(new URL(copy, import.meta.url))), copy);
+  }
 });

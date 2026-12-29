@@ -29,8 +29,8 @@
           "Which Chinese zodiac animal am I? I was born on 2 February 1992 in Paris.",
           "What was the Chinese lunar date on 8 August 1988 in Lisbon?"
         ],
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       },
       "review": {
         "commerce": false,
